@@ -52,8 +52,6 @@ button:focus-visible,a:focus-visible{outline:4px solid #1a6fe0;outline-offset:3p
 .btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--red-d)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn svg{width:1.2em;height:1.2em;flex:none}
-.btn.blue{background:var(--river);box-shadow:0 6px 0 var(--river-d)}
-.btn.blue:active{box-shadow:0 2px 0 var(--river-d)}
 .btn.alt{background:#fff;color:var(--jungle);box-shadow:0 6px 0 var(--line);outline:3px solid var(--line);outline-offset:-3px}
 .btn.alt:active{box-shadow:0 2px 0 var(--line)}
 .btn.big{min-height:clamp(62px,9.5vh,96px);font-size:clamp(23px,3.6vh,38px);padding-inline:clamp(24px,2.6vw,42px);border-radius:24px}
@@ -131,15 +129,6 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
 .fly{position:fixed;left:0;top:0;z-index:50;width:44px;height:44px;color:var(--sun);pointer-events:none;filter:drop-shadow(0 3px 0 var(--sun-d))}
 .fly svg{width:100%;height:100%}
 
-/* video dialog */
-dialog{width:min(1280px,94vw);max-height:94svh;padding:clamp(12px,2vh,22px);border:0;border-radius:28px;background:#fff;color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.45)}
-dialog::backdrop{background:rgba(8,38,27,.72)}
-.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.dhead h3{font-size:clamp(22px,3.4vh,34px)}
-.vid{position:relative;aspect-ratio:16/9;max-height:calc(94svh - 190px);margin-inline:auto;border-radius:18px;overflow:hidden;background:#0f2a20}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.drow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
-.drow a{color:var(--river-d);font-weight:700;font-size:17px}
 
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes pop{40%{transform:scale(1.3)}}
@@ -327,7 +316,6 @@ dialog::backdrop{background:rgba(8,38,27,.72)}
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/></symbol>
   <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="currentColor" opacity=".25"/><path d="M9.5 7.5l7 4.5-7 4.5z" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -386,7 +374,7 @@ dialog::backdrop{background:rgba(8,38,27,.72)}
       <div class="cta">
         <button class="btn big" id="goBtn">Mula kuiz</button>
       </div>
-      <p class="keys">Untuk cikgu: tekan <kbd>1</kbd>–<kbd>4</kbd> untuk menjawab, <kbd>Enter</kbd> untuk soalan seterusnya, <kbd>V</kbd> untuk tonton semula, <kbd>F</kbd> untuk skrin penuh.</p>
+      <p class="keys">Untuk cikgu: tekan <kbd>1</kbd>–<kbd>4</kbd> untuk menjawab, <kbd>Enter</kbd> untuk soalan seterusnya, <kbd>F</kbd> untuk skrin penuh.</p>
     </div>
   </section>
 
@@ -422,42 +410,26 @@ dialog::backdrop{background:rgba(8,38,27,.72)}
   </section>
 </main>
 
-<dialog id="clipDlg" aria-labelledby="clipTitle">
-  <div class="dhead">
-    <h3 id="clipTitle">Video cerita</h3>
-    <button class="pill" id="clipClose" aria-label="Tutup video"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cross"/></svg></button>
-  </div>
-  <div class="vid"><iframe id="clipFrame" title="Video Semut, Merpati dan Gajah" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <div class="drow">
-    <a id="clipLink" href="https://www.youtube.com/watch?v=bO_y7lC1_8k" target="_blank" rel="noopener">Video tidak keluar? Buka di YouTube</a>
-    <button class="btn" id="clipDone">Tutup video</button>
-  </div>
-</dialog>
-
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const VID='bO_y7lC1_8k';
-// clip = [start, end] in seconds of the part of the video that holds the answer
 const Q=[
-  {t:'pic',art:'semut',q:'Buah apakah yang dijumpai oleh semut?',o:[['Rambutan','rambutan'],['Durian','durian'],['Pisang','pisang'],['Manggis','manggis']],ex:'Semut nampak banyak buah rambutan. Sebiji rambutan jatuh, dan semut mahu membawanya pulang.',clip:[42,108]},
-  {t:'tf',art:'semut',q:'Betul atau salah? Semut pandai berenang.',a:1,ex:'Salah! Semut menjerit minta tolong kerana dia tidak boleh berenang.',clip:[119,146]},
-  {t:'pic',art:'semut',q:'Siapakah yang menyelamatkan semut di sungai?',o:[['Merpati','merpati'],['Gajah','gajah'],['Sang Kancil','kancil']],ex:'Merpati ternampak semut lemas di sungai, lalu terbang untuk membantunya.',clip:[143,176]},
-  {t:'pic',art:'merpati',q:'Apakah yang merpati berikan kepada semut?',o:[['Sehelai daun','daun'],['Sebatang kayu','kayu'],['Seutas tali','tali']],ex:'Merpati membawa sehelai daun yang lebar. Semut berpegang pada daun itu dan selamat.',clip:[154,200]},
-  {t:'pic',art:'pemburu',q:'Pemburu mahu memanah merpati. Apakah yang semut lakukan?',o:[['Gigit pemburu','semut'],['Beri pemburu rambutan','rambutan'],['Lari pulang','sarang']],ex:'Semut menggigit pemburu, jadi panahnya tersasar dan merpati selamat. Semut membalas budi merpati.',clip:[202,252]},
-  {t:'pic',art:'sarang',q:'Gajah memijak sarang semut. Bagaimanakah perasaan semut?',o:[['Sedih','sedih'],['Gembira','gembira'],['Mengantuk','ngantuk']],ex:'Semut sangat sedih kerana sarangnya musnah.',clip:[265,312]},
-  {t:'pic',art:'semut',q:'Semut pergi meminta tolong kepada siapa?',o:[['Sang Kancil','kancil'],['Merpati','merpati'],['Pemburu','pemburu']],ex:'Semut berjumpa Sang Kancil yang bijak. Sang Kancil berkata: bersatu kita teguh, bercerai kita roboh.',clip:[300,356]},
-  {t:'pic',art:'gajah',q:'Siapakah yang menang akhirnya?',o:[['Semut-semut','semuts'],['Gajah','gajah']],ex:'Semut-semut bekerjasama dan menggigit telinga gajah. Walaupun kecil, mereka menang kerana bersatu!',clip:[364,430]},
-  {t:'order',art:'sarang',q:'Susun cerita ikut urutan. Apa yang berlaku dahulu?',o:[['Semut jatuh ke dalam sungai','semut',125],['Merpati memberi semut daun','merpati',154],['Gajah memijak sarang semut','gajah',265],['Gajah membantu membina semula sarang','sarang',453]],ex:'Semut jatuh ke sungai, merpati menolongnya, gajah memijak sarang semut, dan akhirnya gajah membantu membina semula sarang.',clip:[119,470]},
-  {t:'text',art:'kancil',q:'Apakah pengajaran cerita ini?',o:[['Jangan pandang rendah orang lain'],['Yang besar selalu menang'],['Tidak perlu menolong kawan']],ex:'Kecil bukan bermakna lemah. Setiap makhluk ada kelebihan sendiri, jadi kita mesti menghormati semua orang.',clip:[447,490]}
+  {t:'pic',art:'semut',q:'Buah apakah yang dijumpai oleh semut?',o:[['Rambutan','rambutan'],['Durian','durian'],['Pisang','pisang'],['Manggis','manggis']],ex:'Semut nampak banyak buah rambutan. Sebiji rambutan jatuh, dan semut mahu membawanya pulang.'},
+  {t:'tf',art:'semut',q:'Betul atau salah? Semut pandai berenang.',a:1,ex:'Salah! Semut menjerit minta tolong kerana dia tidak boleh berenang.'},
+  {t:'pic',art:'semut',q:'Siapakah yang menyelamatkan semut di sungai?',o:[['Merpati','merpati'],['Gajah','gajah'],['Sang Kancil','kancil']],ex:'Merpati ternampak semut lemas di sungai, lalu terbang untuk membantunya.'},
+  {t:'pic',art:'merpati',q:'Apakah yang merpati berikan kepada semut?',o:[['Sehelai daun','daun'],['Sebatang kayu','kayu'],['Seutas tali','tali']],ex:'Merpati membawa sehelai daun yang lebar. Semut berpegang pada daun itu dan selamat.'},
+  {t:'pic',art:'pemburu',q:'Pemburu mahu memanah merpati. Apakah yang semut lakukan?',o:[['Gigit pemburu','semut'],['Beri pemburu rambutan','rambutan'],['Lari pulang','sarang']],ex:'Semut menggigit pemburu, jadi panahnya tersasar dan merpati selamat. Semut membalas budi merpati.'},
+  {t:'pic',art:'sarang',q:'Gajah memijak sarang semut. Bagaimanakah perasaan semut?',o:[['Sedih','sedih'],['Gembira','gembira'],['Mengantuk','ngantuk']],ex:'Semut sangat sedih kerana sarangnya musnah.'},
+  {t:'pic',art:'semut',q:'Semut pergi meminta tolong kepada siapa?',o:[['Sang Kancil','kancil'],['Merpati','merpati'],['Pemburu','pemburu']],ex:'Semut berjumpa Sang Kancil yang bijak. Sang Kancil berkata: bersatu kita teguh, bercerai kita roboh.'},
+  {t:'pic',art:'gajah',q:'Siapakah yang menang akhirnya?',o:[['Semut-semut','semuts'],['Gajah','gajah']],ex:'Semut-semut bekerjasama dan menggigit telinga gajah. Walaupun kecil, mereka menang kerana bersatu!'},
+  {t:'order',art:'sarang',q:'Susun cerita ikut urutan. Apa yang berlaku dahulu?',o:[['Semut jatuh ke dalam sungai','semut'],['Merpati memberi semut daun','merpati'],['Gajah memijak sarang semut','gajah'],['Gajah membantu membina semula sarang','sarang']],ex:'Semut jatuh ke sungai, merpati menolongnya, gajah memijak sarang semut, dan akhirnya gajah membantu membina semula sarang.'},
+  {t:'text',art:'kancil',q:'Apakah pengajaran cerita ini?',o:[['Jangan pandang rendah orang lain'],['Yang besar selalu menang'],['Tidak perlu menolong kawan']],ex:'Kecil bukan bermakna lemah. Setiap makhluk ada kelebihan sendiri, jadi kita mesti menghormati semua orang.'}
 ];
 const N=Q.length;
 const PRAISE=['Betul! Hebatnya kamu semua.','Tepat sekali!','Bagus, kamu menonton dengan teliti!','Syabas, jawapan betul!','Pandainya!'];
-const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem('ksmg-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ksmg-'+k,JSON.stringify(v))}catch(e){}}};
-const dlg=$('#clipDlg');
 const syn=window.speechSynthesis||null;
 let i=0,res=[],tries=0,done=false,ord=[],stars=0,TL=0,voice=null,snd=store.get('snd',true),ac=null;
 
@@ -488,7 +460,7 @@ function moveAnt(n){
 function startQuiz(){i=0;res=[];stars=0;$('#starN').textContent='0';show('quiz');render()}
 
 function render(){
-  const q=Q[i];tries=0;done=false;ord=[];delete q.wrong;
+  const q=Q[i];tries=0;done=false;ord=[];
   $('#qnum').textContent=`Soalan ${i+1} daripada ${N}`;
   $('#qtext').textContent=q.q;
   $('#qart use').setAttribute('href','#i-'+q.art);
@@ -510,18 +482,18 @@ function idle(){
     :`<div class="fbt"><h3>${q.t==='tf'?'Betul atau salah?':'Pilih satu jawapan.'}</h3><p>Sebut nombor jawapan kamu kuat-kuat!</p></div>`;
 }
 const orderBtns=()=>'<button class="btn" id="checkBtn" disabled>Semak</button><button class="btn alt" id="clearBtn">Susun semula</button>';
-const watchBtn=c=>`<button class="btn blue" data-clip="${c[0]},${c[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Tonton semula (${fmt(c[0])})</button>`;
-
 function feedback(kind){
   const q=Q[i],f=$('#fb'),last=i===N-1;
   if(kind==='try'){
     f.className='fb try';
-    f.innerHTML=`<div class="fbt"><h3>Belum tepat. Cuba lagi!</h3><p>${q.t==='order'?'Kad berwarna jingga belum di tempat yang betul. Susun semula, ya.':'Jom tonton semula bahagian ini, kemudian pilih lagi.'}</p></div><div class="fbrow">${watchBtn(q.wrong||q.clip)}${q.t==='order'?orderBtns():''}</div>`;
+    f.innerHTML=q.t==='order'
+      ?`<div class="fbt"><h3>Belum tepat. Cuba lagi!</h3><p>Kad berwarna jingga belum di tempat yang betul. Susun semula, ya.</p></div><div class="fbrow">${orderBtns()}</div>`
+      :`<div class="fbt"><h3>Belum tepat. Cuba lagi!</h3><p>Fikir semula tentang cerita tadi, kemudian pilih jawapan yang lain.</p></div>`;
     return;
   }
   f.className='fb good';
   const h=kind==='first'?PRAISE[i%PRAISE.length]:kind==='retry'?'Betul! Kamu berjaya selepas mencuba lagi.':'Tidak mengapa. Inilah jawapan yang betul.';
-  f.innerHTML=`<div class="fbt"><h3>${h}</h3><p>${q.ex}</p></div><div class="fbrow">${kind!=='first'?watchBtn(q.clip):''}<button class="btn" id="nextBtn">${last?'Lihat bintang kita':'Soalan seterusnya'}</button></div>`;
+  f.innerHTML=`<div class="fbt"><h3>${h}</h3><p>${q.ex}</p></div><div class="fbrow"><button class="btn" id="nextBtn">${last?'Lihat bintang kita':'Soalan seterusnya'}</button></div>`;
   $('#nextBtn').focus({preventScroll:true});
 }
 
@@ -556,7 +528,6 @@ function checkOrder(){
   tries++;sfx('no');
   if(tries>=2){ord=q.o.map((_,k)=>k);$$('#opts .opt').forEach(b=>{b.classList.remove('no');mark(b,'ok')});paintOrder();return finish('shown')}
   ord.forEach((k,p)=>{if(k!==p)mark($(`#opts .opt[data-k="${k}"]`),'no')});
-  q.wrong=[q.o[bad][2],q.o[bad][2]+30];
   ord=[];feedback('try');paintOrder();
 }
 
@@ -566,7 +537,7 @@ function end(){
   show('end');sfx('win');
   $('#eStars').innerHTML=Q.map((_,k)=>`<svg class="${k<stars?'on':''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>`).join('');
   $('#eScore').textContent=`Kelas kita kumpul ${stars} bintang daripada ${N}!`;
-  $('#eMsg').textContent=stars>=8?'Hebat! Kamu semua menonton dengan teliti.':stars>=5?'Bagus! Jom tonton semula bahagian yang kita terlepas.':'Jom tonton cerita sekali lagi, kemudian main semula!';
+  $('#eMsg').textContent=stars>=8?'Hebat! Kamu semua menonton dengan teliti.':stars>=5?'Bagus! Jom main semula untuk kumpul lebih banyak bintang.':'Jom tonton cerita sekali lagi, kemudian main semula!';
   burst();
 }
 
@@ -584,26 +555,6 @@ function burst(){
   if(reduce)return;
   for(let n=0;n<20;n++){const s=document.createElement('span');s.className='conf';s.style.left=(Math.random()*96+2)+'%';s.style.animationDelay=(Math.random()*1.2).toFixed(2)+'s';s.style.setProperty('--r',(Math.random()*540|0)+'deg');s.innerHTML='<svg viewBox="0 0 24 24"><use href="#i-star"/></svg>';box.appendChild(s)}
 }
-
-/* video */
-function openClip(c){
-  if(syn)syn.cancel();
-  const base=`https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0&playsinline=1`;
-  dlg.dataset.mode=c?'clip':'full';
-  if(c){
-    $('#clipFrame').src=`${base}&start=${c[0]}&end=${c[1]}`;
-    $('#clipTitle').textContent=`Tonton semula: ${fmt(c[0])} hingga ${fmt(c[1])}`;
-    $('#clipLink').href=`https://www.youtube.com/watch?v=${VID}&t=${c[0]}s`;
-    $('#clipDone').textContent='Sudah tonton, jom cuba';
-  }else{
-    $('#clipFrame').src=base;
-    $('#clipTitle').textContent='Video cerita: Semut, Merpati dan Gajah';
-    $('#clipLink').href=`https://www.youtube.com/watch?v=${VID}`;
-    $('#clipDone').textContent=$('#start').hidden?'Tutup video':'Sudah tonton, jom mula kuiz';
-  }
-  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
-}
-dlg.addEventListener('close',()=>{$('#clipFrame').src='about:blank';const n=$('#nextBtn');if(n&&!$('#quiz').hidden)n.focus({preventScroll:true})});
 
 /* read aloud, only when the device has a Malay or Indonesian voice */
 function pickVoice(){if(!syn)return;const v=syn.getVoices();voice=v.find(x=>/^ms/i.test(x.lang))||v.find(x=>/^id/i.test(x.lang))||null;$('#speakBtn').hidden=!voice}
@@ -630,7 +581,6 @@ document.addEventListener('fullscreenchange',()=>{$('#fsBtn span').textContent=d
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.clip)return openClip(b.dataset.clip.split(',').map(Number));
   if(b.matches('#opts .opt')){if(!b.disabled&&!done)(Q[i].t==='order'?tapOrder(b):pick(b));return}
   switch(b.id){
     case 'nextBtn':next();break;
@@ -641,21 +591,18 @@ document.addEventListener('click',e=>{
     case 'soundBtn':snd=!snd;store.set('snd',snd);paintSnd();sfx('ok');break;
     case 'fsBtn':toggleFs();break;
     case 'speakBtn':speak();break;
-    case 'clipClose':dlg.close();break;
-    case 'clipDone':{const full=dlg.dataset.mode==='full'&&!$('#start').hidden;dlg.close();if(full)startQuiz();break}
   }
 });
 
-/* teacher keyboard: 1-4 answer, Enter or right arrow next, V replay, D read aloud, F full screen */
+/* teacher keyboard: 1-4 answer, Enter or right arrow next, D read aloud, F full screen */
 document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||dlg.open)return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
   const k=e.key.toLowerCase();
   if(k==='f'){toggleFs();return}
   if($('#quiz').hidden)return;
   const onBtn=e.target.closest&&e.target.closest('button');
   if(/^[1-4]$/.test(k)){const b=$$('#opts .opt')[+k-1];if(b&&!b.disabled&&!done)b.click()}
   else if(k==='arrowright'||(k==='enter'&&!onBtn)){const c=$('#checkBtn'),n=$('#nextBtn')||(c&&!c.disabled?c:null);if(n){e.preventDefault();n.click()}}
-  else if(k==='v'){const c=$('#fb [data-clip]');if(c)c.click()}
   else if(k==='d')speak();
 });
 
