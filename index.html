@@ -382,9 +382,8 @@ dialog::backdrop{background:rgba(8,38,27,.72)}
     <svg class="scene" viewBox="0 0 1200 430" role="img" aria-label="Hutan dalam cerita: semut di atas daun di sungai, merpati di dahan pokok rambutan, Sang Kancil dan gajah"><use href="#scene-art"/></svg>
     <div class="cover-in">
       <h1>Semut, Merpati dan Gajah</h1>
-      <p class="lede">Jom tonton cerita, kemudian jawab 10 soalan bersama-sama. Setiap jawapan betul dapat satu bintang!</p>
+      <p class="lede">Jom jawab 10 soalan tentang cerita ini bersama-sama. Setiap jawapan betul dapat satu bintang!</p>
       <div class="cta">
-        <button class="btn blue big" id="watchBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Tonton video cerita</button>
         <button class="btn big" id="goBtn">Mula kuiz</button>
       </div>
       <p class="keys">Untuk cikgu: tekan <kbd>1</kbd>–<kbd>4</kbd> untuk menjawab, <kbd>Enter</kbd> untuk soalan seterusnya, <kbd>V</kbd> untuk tonton semula, <kbd>F</kbd> untuk skrin penuh.</p>
@@ -418,7 +417,6 @@ dialog::backdrop{background:rgba(8,38,27,.72)}
       <p class="moral">Ingat: kecil bukan bermakna lemah. Jangan pandang rendah orang lain.</p>
       <div class="cta">
         <button class="btn big" id="againBtn">Main semula</button>
-        <button class="btn blue big" id="fullBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Tonton video cerita</button>
       </div>
     </div>
   </section>
@@ -639,7 +637,6 @@ document.addEventListener('click',e=>{
     case 'checkBtn':checkOrder();break;
     case 'clearBtn':ord=[];$$('#opts .opt.no').forEach(x=>x.classList.remove('no'));paintOrder();break;
     case 'goBtn':case 'againBtn':startQuiz();break;
-    case 'watchBtn':case 'fullBtn':openClip(null);break;
     case 'homeBtn':show('start');break;
     case 'soundBtn':snd=!snd;store.set('snd',snd);paintSnd();sfx('ok');break;
     case 'fsBtn':toggleFs();break;

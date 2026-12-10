@@ -9,7 +9,7 @@ Dibina untuk dimainkan bersama di skrin projektor.
 ## Cara guna
 
 1. Buka pautan di atas pada komputer yang disambung ke projektor.
-2. Tekan **Tonton video cerita** dahulu, kemudian **Mula kuiz**.
+2. Tunjukkan video cerita kepada murid, kemudian tekan **Mula kuiz**.
 3. Murid sebut nombor jawapan, cikgu tekan jawapan itu.
 4. Jika salah, tekan **Tonton semula** untuk memainkan bahagian video yang ada jawapannya.
 
