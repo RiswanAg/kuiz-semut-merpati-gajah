@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuiz Semut, Merpati dan Gajah</title>
+<meta name="description" content="Kuiz bergambar untuk kanak-kanak tentang video animasi Semut, Merpati dan Gajah. Dimainkan bersama di skrin projektor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a storybook read aloud to a class of 5 to 9 year olds: warm, chunky, never scolding
+   IDEA: the ant's walk home: every answer moves the ant along a jungle trail to its nest
+   PICTURE: the river scene from the story: ant on a leaf, dove on the rambutan branch, kancil, elephant
+   COLOUR and TYPE: sky blue and jungle green fields, rambutan red for actions, sun yellow stars; Baloo 2 headings, Andika body (made for early readers)
+   LAYOUT: built for a 16:9 projector: one screen per question, no scrolling, keyboard for the teacher */
+:root{
+  --hh:72px;
+  --sky:#86d3eb;--jungle:#17573d;--leaf:#2e9e55;--leaf-bg:#e3f5e8;--leaf-line:#a8dcb9;
+  --red:#d8343f;--red-d:#a3222b;--sun:#ffc23a;--sun-d:#d6970f;--river:#2f8fc6;--river-d:#1f6a96;
+  --ink:#1d2d26;--soft:#47594f;--line:#d3e5da;--warn:#e9781f;--warn-bg:#fff0e1;--warn-line:#f6c493;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;color:var(--ink);background:#e7f5ee;font:clamp(17px,.9vw + .7vh,22px)/1.5 "Andika",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance;color:var(--jungle)}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:4px solid #1a6fe0;outline-offset:3px}
+[hidden]{display:none!important}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;height:var(--hh);display:flex;align-items:center;gap:clamp(8px,1.4vw,18px);padding:0 clamp(10px,2vw,26px);background:#fff;box-shadow:0 3px 0 rgba(23,87,61,.08)}
+.brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 6px;border-radius:12px;font:800 clamp(17px,1.5vw,22px)/1 "Baloo 2",sans-serif;color:var(--jungle);flex:none}
+.brand svg{width:44px;height:44px}
+.trail{flex:1;max-width:720px;margin-inline:auto}
+.trail svg{display:block;width:100%;height:58px;overflow:visible}
+.stop{fill:#fff;stroke:#c9a46a;stroke-width:3;transition:fill .3s}
+.stop.on{fill:var(--sun);stroke:var(--sun-d)}
+#tAnt{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+.tools{display:flex;gap:8px;margin-left:auto;flex:none}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:17px;color:var(--jungle)}
+.pill svg{width:24px;height:24px;flex:none}
+.stars{color:var(--ink);font:800 24px/1 "Baloo 2",sans-serif}
+.stars svg{width:30px;height:30px;color:var(--sun)}
+.pop{animation:pop .5s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:clamp(54px,7.6vh,76px);padding:8px clamp(18px,2vw,30px);border:0;border-radius:20px;background:var(--red);color:#fff;font:800 clamp(20px,2.9vh,30px)/1 "Baloo 2",sans-serif;box-shadow:0 6px 0 var(--red-d);transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--red-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:1.2em;height:1.2em;flex:none}
+.btn.blue{background:var(--river);box-shadow:0 6px 0 var(--river-d)}
+.btn.blue:active{box-shadow:0 2px 0 var(--river-d)}
+.btn.alt{background:#fff;color:var(--jungle);box-shadow:0 6px 0 var(--line);outline:3px solid var(--line);outline-offset:-3px}
+.btn.alt:active{box-shadow:0 2px 0 var(--line)}
+.btn.big{min-height:clamp(62px,9.5vh,96px);font-size:clamp(23px,3.6vh,38px);padding-inline:clamp(24px,2.6vw,42px);border-radius:24px}
+
+/* cover screens (start and end) */
+.cover{position:relative;height:calc(100svh - var(--hh));min-height:520px;overflow:hidden;background:var(--sky)}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cover-in{position:relative;z-index:2;text-align:center;padding:clamp(18px,4.5vh,56px) 20px 0}
+.cover h1{font-size:clamp(42px,min(6.6vw,10vh),104px);font-weight:800;letter-spacing:-.01em}
+.lede{max-width:34em;margin:clamp(6px,1.4vh,14px) auto 0;font-size:clamp(18px,2.6vh,28px);color:#123a2a}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,1.6vw,22px);margin-top:clamp(16px,3.2vh,34px)}
+.keys{display:inline-block;max-width:60em;margin-top:clamp(12px,2.4vh,24px);padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.82);font-size:clamp(14px,1.8vh,17px);color:#174a35}
+kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;background:#fff;border:2px solid #b9dfe9;border-bottom-width:4px;font:700 .95em/1.3 "Andika",sans-serif;text-align:center;color:var(--jungle)}
+
+/* quiz */
+.quiz{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(12px,2.4vh,26px);height:calc(100svh - var(--hh));min-height:540px;max-width:1500px;margin:0 auto;padding:clamp(14px,2.6vh,30px) clamp(14px,3vw,44px)}
+.qhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,1.8vw,26px);align-items:center}
+.qart{width:clamp(70px,13vh,132px);height:clamp(70px,13vh,132px);padding:10px;border-radius:50%;background:#fff;box-shadow:0 5px 0 var(--line)}
+.qnum{font-weight:700;color:var(--leaf);font-size:clamp(16px,2.1vh,22px);margin-bottom:4px}
+.qhead h2{font-size:clamp(28px,min(4.1vw,6.4vh),62px);font-weight:800}
+.opts{display:grid;gap:clamp(12px,1.6vw,24px);align-content:center;justify-content:center}
+.opts.pic{grid-template-columns:repeat(var(--n),minmax(0,clamp(150px,22vw,330px)))}
+.opts.order{grid-template-columns:repeat(4,minmax(0,clamp(150px,21vw,310px)))}
+.opts.tf{grid-template-columns:repeat(2,minmax(0,clamp(200px,30vw,440px)))}
+.opts.text{grid-template-columns:minmax(0,980px)}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.2vh,14px);width:100%;padding:clamp(14px,2.4vh,26px) 12px;background:#fff;border:4px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--line);font:800 clamp(20px,min(2.4vw,3.9vh),40px)/1.1 "Baloo 2",sans-serif;color:var(--ink);text-align:center;transition:transform .12s,border-color .12s,box-shadow .12s}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:#9fd1b1}
+.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 3px 0 var(--line)}
+.opt:disabled{cursor:default}
+.oart{width:clamp(80px,min(15vw,25vh),250px);height:clamp(80px,min(15vw,25vh),250px)}
+.order .oart{width:clamp(64px,min(12vw,19vh),190px);height:clamp(64px,min(12vw,19vh),190px)}
+.order .opt{font-size:clamp(18px,min(1.9vw,3.2vh),32px)}
+.tf .opt{min-height:clamp(170px,34vh,360px);font-size:clamp(34px,7vh,80px)}
+.tf .ic{width:clamp(56px,14vh,150px);height:clamp(56px,14vh,150px)}
+.tf .opt[data-k="0"] .ic{color:var(--leaf)}
+.tf .opt[data-k="1"] .ic{color:var(--red)}
+.text .opt{flex-direction:row;justify-content:flex-start;text-align:left;min-height:clamp(66px,11vh,112px);padding:10px clamp(16px,2vw,28px);font-size:clamp(22px,min(2.7vw,4.4vh),44px)}
+.key{position:absolute;top:12px;left:12px;display:grid;place-items:center;width:clamp(32px,4.8vh,50px);height:clamp(32px,4.8vh,50px);border-radius:50%;background:var(--jungle);color:#fff;font:800 clamp(18px,2.8vh,28px)/1 "Baloo 2",sans-serif}
+.text .key{position:static;flex:none}
+.badge{position:absolute;top:-16px;left:-16px;display:grid;place-items:center;width:clamp(42px,6.4vh,64px);height:clamp(42px,6.4vh,64px);border-radius:50%;background:var(--sun);color:#5a3b00;font:800 clamp(24px,4vh,40px)/1 "Baloo 2",sans-serif;box-shadow:0 4px 0 var(--sun-d);transform:scale(0);transition:transform .16s}
+.opt.on{border-color:#f0c352;box-shadow:0 7px 0 #f3d991}
+.opt.on .badge{transform:scale(1)}
+.mark{position:absolute;top:-16px;right:-16px;display:none;place-items:center;width:clamp(40px,6vh,60px);height:clamp(40px,6vh,60px);border-radius:50%;color:#fff}
+.mark svg{width:60%;height:60%}
+.opt.ok{border-color:var(--leaf);background:var(--leaf-bg);box-shadow:0 7px 0 var(--leaf-line)}
+.opt.ok .mark{display:grid;background:var(--leaf)}
+.opt.no{border-color:var(--warn);background:var(--warn-bg);box-shadow:0 7px 0 var(--warn-line);animation:shake .45s}
+.opt.no .mark{display:grid;background:var(--warn)}
+.opt.dim{opacity:.4}
+
+/* feedback bar: always the same height so nothing jumps on the projector */
+.fb{display:flex;align-items:center;gap:clamp(12px,2vw,28px);min-height:clamp(100px,17vh,170px);padding:clamp(12px,2vh,22px) clamp(16px,2.2vw,30px);border-radius:28px;background:#fff;border:4px solid var(--line)}
+.fb.try{background:var(--warn-bg);border-color:var(--warn-line)}
+.fb.good{background:var(--leaf-bg);border-color:var(--leaf-line)}
+.fbt{flex:1}
+.fb h3{font-size:clamp(24px,4.4vh,46px);font-weight:800}
+.fb.try h3{color:#9a4304}
+.fb p{margin-top:4px;font-size:clamp(17px,2.7vh,28px);max-width:52ch}
+.fbrow{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:clamp(10px,1.2vw,16px);flex:none}
+
+/* end */
+.endcard{position:relative;z-index:2;width:min(780px,calc(100% - 32px));margin:clamp(14px,4vh,48px) auto 0;padding:clamp(18px,3.4vh,36px) clamp(18px,3vw,40px);text-align:center;background:#fff;border-radius:36px;border:6px solid var(--sun);box-shadow:0 9px 0 var(--sun-d)}
+.chars{display:flex;justify-content:center;gap:4px}
+.chars svg{width:clamp(56px,10vh,96px);height:clamp(56px,10vh,96px)}
+.endcard h1{font-size:clamp(40px,min(6vw,9vh),88px);font-weight:800;margin-top:4px}
+.bigstars{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(2px,.5vw,8px);margin-top:clamp(8px,1.6vh,16px)}
+.bigstars svg{width:clamp(30px,5.4vh,54px);height:clamp(30px,5.4vh,54px);color:#e1e8e3}
+.bigstars svg.on{color:var(--sun)}
+.score{margin-top:clamp(8px,1.6vh,16px);font:800 clamp(22px,3.6vh,38px)/1.15 "Baloo 2",sans-serif}
+.msg{margin-top:6px;font-size:clamp(17px,2.5vh,26px);color:var(--soft)}
+.moral{margin:clamp(12px,2.2vh,22px) auto 0;padding:clamp(10px,1.6vh,16px) 18px;border-radius:18px;background:var(--leaf-bg);color:var(--jungle);font:800 clamp(20px,3.2vh,34px)/1.2 "Baloo 2",sans-serif;max-width:24em}
+.endcard .cta{margin-top:clamp(14px,2.6vh,26px)}
+.conf{position:absolute;top:-50px;z-index:3;width:clamp(24px,3vw,40px);height:clamp(24px,3vw,40px);color:var(--sun);pointer-events:none;animation:fall 2.8s cubic-bezier(.3,.1,.6,1) forwards}
+.conf svg{width:100%;height:100%;display:block}
+.fly{position:fixed;left:0;top:0;z-index:50;width:44px;height:44px;color:var(--sun);pointer-events:none;filter:drop-shadow(0 3px 0 var(--sun-d))}
+.fly svg{width:100%;height:100%}
+
+/* video dialog */
+dialog{width:min(1280px,94vw);max-height:94svh;padding:clamp(12px,2vh,22px);border:0;border-radius:28px;background:#fff;color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(8,38,27,.72)}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.dhead h3{font-size:clamp(22px,3.4vh,34px)}
+.vid{position:relative;aspect-ratio:16/9;max-height:calc(94svh - 190px);margin-inline:auto;border-radius:18px;overflow:hidden;background:#0f2a20}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.drow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.drow a{color:var(--river-d);font-weight:700;font-size:17px}
+
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{40%{transform:scale(1.3)}}
+@keyframes fall{to{transform:translateY(calc(100svh + 60px)) rotate(var(--r));opacity:.3}}
+
+/* phones and portrait tablets: scroll instead of fitting one screen */
+@media (max-width:820px),(max-aspect-ratio:4/5){
+  .quiz{height:auto;min-height:0}
+  .opts.pic,.opts.order{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts.tf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts.text{grid-template-columns:minmax(0,1fr)}
+  .tf .opt{min-height:160px}
+  .fb{flex-direction:column;align-items:stretch}
+  .fbrow{justify-content:flex-start}
+  .qhead{grid-template-columns:auto minmax(0,1fr)}
+  .qhead .speak{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:600px){
+  :root{--hh:64px}
+  .brand span,.pill .wide{display:none}
+  .pill{padding:6px 10px}
+  .trail svg{height:46px}
+  .cover{min-height:600px}
+  .oart{width:90px;height:90px}
+  .btn{width:100%}
+  .fbrow .btn{width:auto;flex:1 1 220px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86d3eb"/><stop offset="1" stop-color="#dcf3f6"/></linearGradient>
+  <radialGradient id="gSun"><stop offset="0" stop-color="#fff7cf"/><stop offset=".4" stop-color="#ffdb66" stop-opacity=".85"/><stop offset="1" stop-color="#ffdb66" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c4e8"/><stop offset="1" stop-color="#2b8cc2"/></linearGradient>
+  <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9c5e"/><stop offset="1" stop-color="#257a47"/></linearGradient>
+
+  <symbol id="i-semut" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="106" rx="42" ry="5" fill="#000" opacity=".12"/>
+    <g stroke="#3b1c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M50 76l-12 20-7 1"/><path d="M60 78l-2 22-7 1"/><path d="M68 76l12 20 7 1"/>
+      <path d="M82 42q-6-16-18-22"/><path d="M92 42q6-16 18-20"/>
+    </g>
+    <circle cx="64" cy="20" r="3.5" fill="#3b1c10"/><circle cx="110" cy="22" r="3.5" fill="#3b1c10"/>
+    <ellipse cx="30" cy="70" rx="24" ry="18" fill="#7a3420"/><ellipse cx="24" cy="63" rx="10" ry="5" fill="#a5563a"/>
+    <ellipse cx="59" cy="69" rx="12" ry="10" fill="#7a3420"/>
+    <circle cx="88" cy="58" r="20" fill="#8a3d24"/><ellipse cx="80" cy="48" rx="8" ry="5" fill="#b0664a"/>
+    <circle cx="94" cy="54" r="7.5" fill="#fff"/><circle cx="96" cy="54" r="4" fill="#1d1d1d"/><circle cx="97.5" cy="52.5" r="1.4" fill="#fff"/>
+    <circle cx="86" cy="66" r="4" fill="#ff8f8f" opacity=".7"/>
+    <path d="M92 68q5 4 10-1" stroke="#3b1c10" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-semuts" viewBox="0 0 120 120">
+    <use href="#i-semut" x="28" y="4" width="56" height="56"/>
+    <use href="#i-semut" x="0" y="40" width="64" height="64"/>
+    <use href="#i-semut" x="56" y="44" width="62" height="62"/>
+  </symbol>
+  <symbol id="i-merpati" viewBox="0 0 120 120">
+    <ellipse cx="58" cy="106" rx="38" ry="5" fill="#000" opacity=".12"/>
+    <g stroke="#e46f84" stroke-width="4" stroke-linecap="round" fill="none"><path d="M50 88l-3 14m0 0l-5 2m5-2l4 3"/><path d="M64 88l2 14m0 0l-5 2m5-2l5 2"/></g>
+    <path d="M14 66L40 58l2 24z" fill="#b9c6d6"/>
+    <ellipse cx="58" cy="72" rx="32" ry="22" fill="#eef3f8"/><ellipse cx="62" cy="80" rx="22" ry="10" fill="#fff"/>
+    <circle cx="84" cy="46" r="17" fill="#eef3f8"/>
+    <path d="M70 58q10 6 22-2" stroke="#8fd3c1" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+    <path d="M34 64q22-18 44 2-14 20-44 6z" fill="#cdd8e5"/>
+    <path d="M44 66q14-6 26 2" stroke="#b3c1d2" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M99 44l13 4-13 5z" fill="#f2a33a"/>
+    <circle cx="89" cy="42" r="4" fill="#1d1d1d"/><circle cx="90.3" cy="40.7" r="1.3" fill="#fff"/>
+    <circle cx="86" cy="52" r="3.5" fill="#ff9aa8" opacity=".6"/>
+  </symbol>
+  <symbol id="i-gajah" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="46" ry="5" fill="#000" opacity=".14"/>
+    <path d="M22 60q-10 6-8 18" stroke="#7d8ca3" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="30" y="76" width="15" height="28" rx="6" fill="#6f7f97"/><rect x="66" y="76" width="15" height="28" rx="6" fill="#6f7f97"/>
+    <ellipse cx="54" cy="64" rx="34" ry="26" fill="#8d9cb3"/><ellipse cx="46" cy="52" rx="16" ry="7" fill="#a6b3c6"/>
+    <rect x="40" y="80" width="15" height="26" rx="6" fill="#8191a9"/><rect x="74" y="80" width="15" height="26" rx="6" fill="#8191a9"/>
+    <g fill="#eef1f5"><ellipse cx="44" cy="104" rx="3" ry="1.6"/><ellipse cx="51" cy="104" rx="3" ry="1.6"/><ellipse cx="78" cy="104" rx="3" ry="1.6"/><ellipse cx="85" cy="104" rx="3" ry="1.6"/></g>
+    <path d="M100 58q12 12 6 30-2 8 6 8" stroke="#95a4bb" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <circle cx="88" cy="48" r="22" fill="#95a4bb"/>
+    <ellipse cx="76" cy="50" rx="14" ry="19" fill="#7d8ca3"/><ellipse cx="77" cy="51" rx="8" ry="12" fill="#e8aab6"/>
+    <path d="M96 66q6 8 16 5" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="96" cy="42" r="3.8" fill="#1d1d1d"/><circle cx="97.3" cy="40.7" r="1.3" fill="#fff"/>
+    <circle cx="98" cy="54" r="4" fill="#ff9aa8" opacity=".5"/>
+  </symbol>
+  <symbol id="i-kancil" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="106" rx="38" ry="5" fill="#000" opacity=".12"/>
+    <g fill="#8a5a2b"><rect x="36" y="72" width="5" height="32" rx="2"/><rect x="46" y="74" width="5" height="30" rx="2"/><rect x="68" y="74" width="5" height="30" rx="2"/><rect x="77" y="72" width="5" height="32" rx="2"/></g>
+    <circle cx="30" cy="60" r="5" fill="#fff"/>
+    <ellipse cx="57" cy="64" rx="27" ry="15" fill="#b97a3e"/><ellipse cx="59" cy="72" rx="18" ry="6" fill="#f1dcc0"/>
+    <path d="M72 60q6-14 12-20l9 6q-4 10-10 18z" fill="#b97a3e"/>
+    <path d="M80 60l4-12M85 61l5-11" stroke="#f6e6cf" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="80" cy="30" rx="5" ry="11" transform="rotate(-18 80 30)" fill="#a96d35"/>
+    <ellipse cx="80" cy="31" rx="2.5" ry="7" transform="rotate(-18 80 31)" fill="#e9a99a"/>
+    <ellipse cx="88" cy="42" rx="13" ry="11" fill="#c4864a"/><ellipse cx="100" cy="46" rx="9" ry="6.5" fill="#c4864a"/>
+    <circle cx="108" cy="45" r="2.8" fill="#2b1a10"/>
+    <circle cx="90" cy="40" r="3.6" fill="#1d1d1d"/><circle cx="91.2" cy="38.8" r="1.2" fill="#fff"/>
+  </symbol>
+  <symbol id="i-pemburu" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".12"/>
+    <rect x="48" y="78" width="10" height="28" rx="4" fill="#4a3a2a"/><rect x="62" y="78" width="10" height="28" rx="4" fill="#4a3a2a"/>
+    <rect x="42" y="46" width="36" height="40" rx="12" fill="#5d7340"/>
+    <rect x="34" y="50" width="10" height="28" rx="5" fill="#5d7340"/><rect x="76" y="50" width="10" height="28" rx="5" fill="#5d7340"/>
+    <circle cx="60" cy="32" r="15" fill="#e2a97a"/>
+    <ellipse cx="60" cy="22" rx="24" ry="5" fill="#6b4a2b"/><path d="M47 22q2-14 13-14t13 14z" fill="#7d5733"/>
+    <circle cx="55" cy="33" r="2.2" fill="#1d1d1d"/><circle cx="65" cy="33" r="2.2" fill="#1d1d1d"/>
+    <path d="M54 40q6 3 12 0" stroke="#7a4a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-rambutan" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".12"/>
+    <circle cx="60" cy="64" r="38" fill="none" stroke="#7cc04f" stroke-width="5" stroke-dasharray="1.5 6" stroke-linecap="round"/>
+    <circle cx="60" cy="64" r="33" fill="none" stroke="#e8464f" stroke-width="10" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <circle cx="60" cy="64" r="30" fill="#d8343f"/>
+    <ellipse cx="48" cy="52" rx="11" ry="7" fill="#f2727a" transform="rotate(-25 48 52)"/>
+    <path d="M60 34q2-14 12-20" stroke="#5a8f2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-durian" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="34" ry="5" fill="#000" opacity=".12"/>
+    <ellipse cx="60" cy="66" rx="40" ry="35" fill="none" stroke="#6f9a2c" stroke-width="9" stroke-dasharray="3 6"/>
+    <ellipse cx="60" cy="66" rx="36" ry="31" fill="#94b83e"/>
+    <g fill="#7ea233"><path d="M44 50l5-8 5 8z"/><path d="M64 46l5-8 5 8z"/><path d="M36 70l5-8 5 8z"/><path d="M56 66l5-8 5 8z"/><path d="M76 66l5-8 5 8z"/><path d="M46 88l5-8 5 8z"/><path d="M66 86l5-8 5 8z"/></g>
+    <rect x="56" y="22" width="8" height="16" rx="3" fill="#7a5a2a"/>
+  </symbol>
+  <symbol id="i-pisang" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="34" ry="5" fill="#000" opacity=".12"/>
+    <path d="M24 30q4 60 72 62 10 0 8-8-56-6-66-58-6-6-14 4z" fill="#ffd23f" stroke="#e3a600" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M34 40q10 36 52 44" stroke="#fff3b0" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M24 30l-4-8" stroke="#6b4a1f" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-manggis" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="32" ry="5" fill="#000" opacity=".12"/>
+    <circle cx="60" cy="68" r="34" fill="#5b2440"/>
+    <ellipse cx="46" cy="56" rx="10" ry="6" fill="#8a4a68" transform="rotate(-25 46 56)"/>
+    <rect x="57" y="18" width="6" height="14" rx="3" fill="#5a3a1f"/>
+    <g fill="#5f9e3a"><ellipse cx="48" cy="38" rx="10" ry="6" transform="rotate(-20 48 38)"/><ellipse cx="72" cy="38" rx="10" ry="6" transform="rotate(20 72 38)"/><ellipse cx="60" cy="34" rx="7" ry="9"/></g>
+  </symbol>
+  <symbol id="i-daun" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="40" ry="5" fill="#000" opacity=".12"/>
+    <path d="M18 92Q14 34 104 22q-4 76-86 70z" fill="#4caf50"/>
+    <path d="M18 92Q60 70 100 26" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M44 78l-4-18M60 64l-2-20M76 50V34M48 74l16 2M64 60l18 2" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+    <path d="M18 92l-8 8" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-kayu" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="104" rx="44" ry="5" fill="#000" opacity=".12"/>
+    <g transform="rotate(-20 60 64)"><path d="M58 54l8-14" stroke="#9a6a3c" stroke-width="6" stroke-linecap="round"/><rect x="12" y="54" width="96" height="20" rx="10" fill="#9a6a3c"/><path d="M24 60h30M64 68h28" stroke="#7a4f2a" stroke-width="3" stroke-linecap="round"/><ellipse cx="104" cy="64" rx="6" ry="10" fill="#d9b07a"/></g>
+  </symbol>
+  <symbol id="i-tali" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="104" rx="40" ry="6" fill="#000" opacity=".12"/>
+    <g fill="none" stroke="#c8a26a" stroke-width="8"><ellipse cx="60" cy="80" rx="40" ry="16"/><ellipse cx="60" cy="68" rx="34" ry="14"/><ellipse cx="60" cy="57" rx="27" ry="11"/></g>
+    <g fill="none" stroke="#a37d45" stroke-width="2.5" stroke-dasharray="3 7"><ellipse cx="60" cy="80" rx="40" ry="16"/><ellipse cx="60" cy="68" rx="34" ry="14"/><ellipse cx="60" cy="57" rx="27" ry="11"/></g>
+    <path d="M86 58q16-10 18-30" stroke="#c8a26a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-sarang" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="106" rx="50" ry="5" fill="#000" opacity=".12"/>
+    <path d="M8 104Q30 30 60 26t52 78z" fill="#b98a55"/>
+    <path d="M30 70q14-30 30-34" stroke="#d6aa72" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g fill="#5e3f22"><ellipse cx="60" cy="96" rx="10" ry="8"/><ellipse cx="40" cy="80" rx="5" ry="4"/><ellipse cx="78" cy="70" rx="5" ry="4"/><ellipse cx="62" cy="52" rx="4" ry="3"/></g>
+  </symbol>
+  <symbol id="i-kepala" viewBox="0 0 120 120">
+    <g stroke="#3b1c10" stroke-width="4" stroke-linecap="round" fill="none"><path d="M46 34q-6-14-18-20"/><path d="M74 34q6-14 18-20"/></g>
+    <circle cx="28" cy="14" r="4" fill="#3b1c10"/><circle cx="92" cy="14" r="4" fill="#3b1c10"/>
+    <circle cx="60" cy="68" r="40" fill="#8a3d24"/><ellipse cx="46" cy="46" rx="12" ry="7" fill="#b0664a"/>
+  </symbol>
+  <symbol id="i-gembira" viewBox="0 0 120 120">
+    <use href="#i-kepala"/>
+    <path d="M38 62q8-10 16 0M66 62q8-10 16 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M42 78q18 22 36 0z" fill="#4a160c"/><path d="M50 88q10 6 20 0-10-6-20 0z" fill="#ff8f8f"/>
+    <circle cx="34" cy="78" r="6" fill="#ff8f8f" opacity=".7"/><circle cx="86" cy="78" r="6" fill="#ff8f8f" opacity=".7"/>
+  </symbol>
+  <symbol id="i-sedih" viewBox="0 0 120 120">
+    <use href="#i-kepala"/>
+    <circle cx="46" cy="64" r="8" fill="#fff"/><circle cx="74" cy="64" r="8" fill="#fff"/>
+    <circle cx="46" cy="67" r="4" fill="#1d1d1d"/><circle cx="74" cy="67" r="4" fill="#1d1d1d"/>
+    <path d="M36 54l15-7M84 54l-15-7" stroke="#3b1c10" stroke-width="4" stroke-linecap="round"/>
+    <path d="M46 92q14-12 28 0" stroke="#3b1c10" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M82 74q-6 10 0 14 6-4 0-14z" fill="#5cc0f0"/>
+  </symbol>
+  <symbol id="i-ngantuk" viewBox="0 0 120 120">
+    <use href="#i-kepala"/>
+    <path d="M38 64q8 6 16 0M66 64q8 6 16 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="60" cy="88" rx="6" ry="7" fill="#4a160c"/>
+    <path d="M90 26h12l-12 14h12M104 6h8l-8 9h8" stroke="#2f8fc6" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="currentColor" opacity=".25"/><path d="M9.5 7.5l7 4.5-7 4.5z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+  <symbol id="scene-art" viewBox="0 0 1200 430">
+    <rect width="1200" height="430" fill="url(#gSky)"/>
+    <circle cx="1040" cy="92" r="130" fill="url(#gSun)"/><circle cx="1040" cy="92" r="46" fill="#ffe17a"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="760" cy="76" rx="58" ry="20"/><ellipse cx="800" cy="64" rx="40" ry="24"/><ellipse cx="400" cy="100" rx="50" ry="16"/><ellipse cx="432" cy="90" rx="32" ry="18"/></g>
+    <path d="M0 236C160 170 300 214 440 192s280-52 440 4 220-28 320 4v230H0z" fill="#a6dcb0"/>
+    <g fill="#7cc690"><circle cx="520" cy="190" r="26"/><circle cx="556" cy="176" r="30"/><circle cx="596" cy="188" r="24"/><circle cx="940" cy="188" r="28"/><circle cx="980" cy="176" r="34"/><circle cx="1020" cy="190" r="26"/><circle cx="1120" cy="190" r="30"/><circle cx="1160" cy="182" r="24"/></g>
+    <path d="M0 290c200-54 400-8 600-32s360-32 600 8v164H0z" fill="#58b274"/>
+    <path d="M0 336c250-36 480-2 700-16s300-24 500-2v112H0z" fill="url(#gGround)"/>
+    <path d="M0 372c220-30 400 32 620 4s340-32 580 8v46H0z" fill="url(#gRiver)"/>
+    <path d="M70 386q22-9 44 0M250 398q22-9 44 0M760 386q22-9 44 0M930 376q22-9 44 0M1090 396q22-9 44 0M430 414q22-9 44 0" stroke="#c8eefa" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M172 342c8-62-6-110 22-160l26 4c-14 52 0 102 8 156z" fill="#7a4a2a"/>
+    <path d="M206 246c40-14 86-16 130-26" stroke="#7a4a2a" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <g fill="#2a7f48"><circle cx="150" cy="182" r="64"/><circle cx="226" cy="152" r="72"/><circle cx="296" cy="186" r="50"/><circle cx="104" cy="226" r="44"/><circle cx="252" cy="212" r="44"/></g>
+    <g fill="#3a9a58"><circle cx="134" cy="162" r="34"/><circle cx="218" cy="130" r="40"/><circle cx="292" cy="172" r="22"/></g>
+    <use href="#i-rambutan" x="112" y="182" width="34" height="34"/><use href="#i-rambutan" x="176" y="136" width="32" height="32"/>
+    <use href="#i-rambutan" x="236" y="176" width="34" height="34"/><use href="#i-rambutan" x="86" y="218" width="30" height="30"/>
+    <use href="#i-rambutan" x="198" y="206" width="30" height="30"/><use href="#i-rambutan" x="256" y="116" width="28" height="28"/>
+    <use href="#i-merpati" x="276" y="160" width="76" height="76"/>
+    <g fill="#2a7f48"><path d="M470 334l6-18 4 16 6-14 3 16zM760 324l6-18 4 16 6-14 3 16zM1110 320l6-18 4 16 6-14 3 16zM40 344l6-18 4 16 6-14 3 16z"/></g>
+    <use href="#i-kancil" x="372" y="252" width="96" height="96"/>
+    <use href="#i-gajah" x="840" y="120" width="230" height="230"/>
+    <path d="M560 402q70-30 150 0-70 26-150 0z" fill="#4fb35a"/><path d="M570 402h132" stroke="#2e7d32" stroke-width="3" stroke-linecap="round"/>
+    <use href="#i-semut" x="596" y="338" width="72" height="72"/>
+  </symbol>
+</defs>
+</svg>
+
+<header class="top">
+  <button class="brand" id="homeBtn" aria-label="Kembali ke halaman utama"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-semut"/></svg><span>Semut, Merpati dan Gajah</span></button>
+  <div class="trail" id="trail" hidden>
+    <svg viewBox="0 0 600 60" aria-hidden="true">
+      <path id="tPath" d="M30 40C90 16 150 56 210 34s120-22 180 0 120 20 170-6" fill="none" stroke="#c9a46a" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 13"/>
+      <use href="#i-rambutan" x="6" y="20" width="34" height="34"/>
+      <use href="#i-sarang" x="546" y="2" width="50" height="50"/>
+      <g id="tStops"></g>
+      <g id="tAnt"><use href="#i-semut" x="-21" y="-36" width="42" height="42"/></g>
+    </svg>
+  </div>
+  <div class="tools">
+    <div class="pill stars" id="starPill" hidden aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span id="starN">0</span><span class="wide" style="font:700 16px/1 Andika,sans-serif">bintang</span></div>
+    <button class="pill" id="soundBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"/></svg><span class="wide">Bunyi</span></button>
+    <button class="pill" id="fsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-full"/></svg><span class="wide">Skrin penuh</span></button>
+  </div>
+</header>
+
+<main>
+  <section id="start" class="cover">
+    <svg class="scene" viewBox="0 0 1200 430" role="img" aria-label="Hutan dalam cerita: semut di atas daun di sungai, merpati di dahan pokok rambutan, Sang Kancil dan gajah"><use href="#scene-art"/></svg>
+    <div class="cover-in">
+      <h1>Semut, Merpati dan Gajah</h1>
+      <p class="lede">Jom tonton cerita, kemudian jawab 10 soalan bersama-sama. Setiap jawapan betul dapat satu bintang!</p>
+      <div class="cta">
+        <button class="btn blue big" id="watchBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Tonton video cerita</button>
+        <button class="btn big" id="goBtn">Mula kuiz</button>
+      </div>
+      <p class="keys">Untuk cikgu: tekan <kbd>1</kbd>–<kbd>4</kbd> untuk menjawab, <kbd>Enter</kbd> untuk soalan seterusnya, <kbd>V</kbd> untuk tonton semula, <kbd>F</kbd> untuk skrin penuh.</p>
+    </div>
+  </section>
+
+  <section id="quiz" class="quiz" hidden>
+    <div class="qhead">
+      <svg class="qart" id="qart" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-semut"/></svg>
+      <div>
+        <p class="qnum" id="qnum">Soalan 1 daripada 10</p>
+        <h2 id="qtext"></h2>
+      </div>
+      <button class="pill speak" id="speakBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"/></svg>Dengar soalan</button>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="end" class="cover" hidden>
+    <svg class="scene" viewBox="0 0 1200 430" aria-hidden="true"><use href="#scene-art"/></svg>
+    <div class="endcard">
+      <div class="chars" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><use href="#i-semut"/></svg><svg viewBox="0 0 120 120"><use href="#i-merpati"/></svg>
+        <svg viewBox="0 0 120 120"><use href="#i-kancil"/></svg><svg viewBox="0 0 120 120"><use href="#i-gajah"/></svg>
+      </div>
+      <h1>Tahniah, semua!</h1>
+      <div class="bigstars" id="eStars"></div>
+      <p class="score" id="eScore"></p>
+      <p class="msg" id="eMsg"></p>
+      <p class="moral">Ingat: kecil bukan bermakna lemah. Jangan pandang rendah orang lain.</p>
+      <div class="cta">
+        <button class="btn big" id="againBtn">Main semula</button>
+        <button class="btn blue big" id="fullBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Tonton video cerita</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="clipDlg" aria-labelledby="clipTitle">
+  <div class="dhead">
+    <h3 id="clipTitle">Video cerita</h3>
+    <button class="pill" id="clipClose" aria-label="Tutup video"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cross"/></svg></button>
+  </div>
+  <div class="vid"><iframe id="clipFrame" title="Video Semut, Merpati dan Gajah" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="drow">
+    <a id="clipLink" href="https://www.youtube.com/watch?v=bO_y7lC1_8k" target="_blank" rel="noopener">Video tidak keluar? Buka di YouTube</a>
+    <button class="btn" id="clipDone">Tutup video</button>
+  </div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const VID='bO_y7lC1_8k';
+// clip = [start, end] in seconds of the part of the video that holds the answer
+const Q=[
+  {t:'pic',art:'semut',q:'Buah apakah yang dijumpai oleh semut?',o:[['Rambutan','rambutan'],['Durian','durian'],['Pisang','pisang'],['Manggis','manggis']],ex:'Semut nampak banyak buah rambutan. Sebiji rambutan jatuh, dan semut mahu membawanya pulang.',clip:[42,108]},
+  {t:'tf',art:'semut',q:'Betul atau salah? Semut pandai berenang.',a:1,ex:'Salah! Semut menjerit minta tolong kerana dia tidak boleh berenang.',clip:[119,146]},
+  {t:'pic',art:'semut',q:'Siapakah yang menyelamatkan semut di sungai?',o:[['Merpati','merpati'],['Gajah','gajah'],['Sang Kancil','kancil']],ex:'Merpati ternampak semut lemas di sungai, lalu terbang untuk membantunya.',clip:[143,176]},
+  {t:'pic',art:'merpati',q:'Apakah yang merpati berikan kepada semut?',o:[['Sehelai daun','daun'],['Sebatang kayu','kayu'],['Seutas tali','tali']],ex:'Merpati membawa sehelai daun yang lebar. Semut berpegang pada daun itu dan selamat.',clip:[154,200]},
+  {t:'pic',art:'pemburu',q:'Pemburu mahu memanah merpati. Apakah yang semut lakukan?',o:[['Gigit pemburu','semut'],['Beri pemburu rambutan','rambutan'],['Lari pulang','sarang']],ex:'Semut menggigit pemburu, jadi panahnya tersasar dan merpati selamat. Semut membalas budi merpati.',clip:[202,252]},
+  {t:'pic',art:'sarang',q:'Gajah memijak sarang semut. Bagaimanakah perasaan semut?',o:[['Sedih','sedih'],['Gembira','gembira'],['Mengantuk','ngantuk']],ex:'Semut sangat sedih kerana sarangnya musnah.',clip:[265,312]},
+  {t:'pic',art:'semut',q:'Semut pergi meminta tolong daripada siapa?',o:[['Sang Kancil','kancil'],['Merpati','merpati'],['Pemburu','pemburu']],ex:'Semut berjumpa Sang Kancil yang bijak. Sang Kancil berkata: bersatu kita teguh, bercerai kita roboh.',clip:[300,356]},
+  {t:'pic',art:'gajah',q:'Siapakah yang menang akhirnya?',o:[['Semut-semut','semuts'],['Gajah','gajah']],ex:'Semut-semut bekerjasama dan menggigit telinga gajah. Walaupun kecil, mereka menang kerana bersatu!',clip:[364,430]},
+  {t:'order',art:'sarang',q:'Susun cerita ikut urutan. Apa yang berlaku dahulu?',o:[['Semut jatuh ke dalam sungai','semut',125],['Merpati memberi semut daun','merpati',154],['Gajah memijak sarang semut','gajah',265],['Gajah membantu membina semula sarang','sarang',453]],ex:'Semut jatuh ke sungai, merpati menolongnya, gajah memijak sarang semut, dan akhirnya gajah membantu membina semula sarang.',clip:[119,470]},
+  {t:'text',art:'kancil',q:'Apakah pengajaran cerita ini?',o:[['Jangan pandang rendah orang lain'],['Yang besar selalu menang'],['Tidak perlu menolong kawan']],ex:'Kecil bukan bermakna lemah. Setiap makhluk ada kelebihan sendiri, jadi kita mesti menghormati semua orang.',clip:[447,490]}
+];
+const N=Q.length;
+const PRAISE=['Betul! Hebatnya kamu semua.','Tepat sekali!','Bagus, kamu menonton dengan teliti!','Syabas, jawapan betul!','Pandainya!'];
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('ksmg-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ksmg-'+k,JSON.stringify(v))}catch(e){}}};
+const dlg=$('#clipDlg');
+const syn=window.speechSynthesis||null;
+let i=0,res=[],tries=0,done=false,ord=[],stars=0,TL=0,voice=null,snd=store.get('snd',true),ac=null;
+
+/* scene: fill the width on 16:9 screens, keep the ground in view on tall ones */
+const fit=()=>$$('.scene').forEach(s=>{const b=s.parentElement.getBoundingClientRect();if(b.height)s.setAttribute('preserveAspectRatio',b.width/b.height>1200/430?'xMidYMax slice':'xMidYMax meet')});
+const sceneObs=new ResizeObserver(fit);$$('.cover').forEach(c=>sceneObs.observe(c));
+
+function show(id){
+  for(const s of ['start','quiz','end'])$('#'+s).hidden=s!==id;
+  $('#trail').hidden=$('#starPill').hidden=id!=='quiz';
+  if(id==='quiz'&&!TL)buildTrail();
+  if(syn)syn.cancel();
+  fit();window.scrollTo(0,0);
+}
+
+/* the ant's trail in the header */
+function buildTrail(){
+  const p=$('#tPath');TL=p.getTotalLength();
+  $('#tStops').innerHTML=Array.from({length:N-1},(_,n)=>{const pt=p.getPointAtLength(TL*(n+1)/N);return `<circle class="stop" data-n="${n+1}" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="6"/>`}).join('');
+}
+function moveAnt(n){
+  if(!TL)return;
+  const pt=$('#tPath').getPointAtLength(TL*n/N);
+  $('#tAnt').style.transform=`translate(${pt.x}px,${pt.y}px)`;
+  $$('#tStops .stop').forEach(c=>c.classList.toggle('on',+c.dataset.n<=n));
+}
+
+function startQuiz(){i=0;res=[];stars=0;$('#starN').textContent='0';show('quiz');render()}
+
+function render(){
+  const q=Q[i];tries=0;done=false;ord=[];delete q.wrong;
+  $('#qnum').textContent=`Soalan ${i+1} daripada ${N}`;
+  $('#qtext').textContent=q.q;
+  $('#qart use').setAttribute('href','#i-'+q.art);
+  const items=q.t==='tf'?[[['Betul','check'],0],[['Salah','cross'],1]]:shuffle(q.o.map((x,k)=>[x,k]));
+  const o=$('#opts');o.className='opts '+q.t;o.style.setProperty('--n',items.length);
+  o.innerHTML=items.map(([x,k],n)=>{
+    const art=q.t==='tf'?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${x[1]}"/></svg>`
+      :x[1]?`<svg class="oart" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-${x[1]}"/></svg>`:'';
+    const tag=q.t==='order'?'<span class="badge" aria-hidden="true"></span>':`<span class="key" aria-hidden="true">${n+1}</span>`;
+    return `<button class="opt" data-k="${k}">${tag}${art}<span class="lbl">${x[0]}</span><span class="mark" aria-hidden="true"></span></button>`;
+  }).join('');
+  idle();moveAnt(i);
+}
+
+function idle(){
+  const q=Q[i],f=$('#fb');f.className='fb';
+  f.innerHTML=q.t==='order'
+    ?`<div class="fbt"><h3>Tekan kad ikut urutan cerita.</h3><p>Kad pertama yang ditekan ialah nombor 1. Tekan sekali lagi untuk membatalkan.</p></div><div class="fbrow">${orderBtns()}</div>`
+    :`<div class="fbt"><h3>${q.t==='tf'?'Betul atau salah?':'Pilih satu jawapan.'}</h3><p>Sebut nombor jawapan kamu kuat-kuat!</p></div>`;
+}
+const orderBtns=()=>'<button class="btn" id="checkBtn" disabled>Semak</button><button class="btn alt" id="clearBtn">Susun semula</button>';
+const watchBtn=c=>`<button class="btn blue" data-clip="${c[0]},${c[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Tonton semula (${fmt(c[0])})</button>`;
+
+function feedback(kind){
+  const q=Q[i],f=$('#fb'),last=i===N-1;
+  if(kind==='try'){
+    f.className='fb try';
+    f.innerHTML=`<div class="fbt"><h3>Belum tepat. Cuba lagi!</h3><p>${q.t==='order'?'Kad berwarna jingga belum di tempat yang betul. Susun semula, ya.':'Jom tonton semula bahagian ini, kemudian pilih lagi.'}</p></div><div class="fbrow">${watchBtn(q.wrong||q.clip)}${q.t==='order'?orderBtns():''}</div>`;
+    return;
+  }
+  f.className='fb good';
+  const h=kind==='first'?PRAISE[i%PRAISE.length]:kind==='retry'?'Betul! Kamu berjaya selepas mencuba lagi.':'Tidak mengapa. Inilah jawapan yang betul.';
+  f.innerHTML=`<div class="fbt"><h3>${h}</h3><p>${q.ex}</p></div><div class="fbrow">${kind!=='first'?watchBtn(q.clip):''}<button class="btn" id="nextBtn">${last?'Lihat bintang kita':'Soalan seterusnya'}</button></div>`;
+  $('#nextBtn').focus({preventScroll:true});
+}
+
+function mark(b,c){b.classList.add(c);const m=b.querySelector('.mark');if(m)m.innerHTML=`<svg viewBox="0 0 24 24"><use href="#i-${c==='ok'?'check':'cross'}"/></svg>`}
+
+function pick(b){
+  const q=Q[i],ans=q.a??0,k=+b.dataset.k;
+  if(k===ans){mark(b,'ok');return finish(tries?'retry':'first',b)}
+  mark(b,'no');b.disabled=true;tries++;sfx('no');
+  const max=(q.t==='tf'||q.o.length===2)?1:2;
+  if(tries>=max){mark($(`#opts .opt[data-k="${ans}"]`),'ok');finish('shown')}
+  else feedback('try');
+}
+
+function finish(r,from){
+  done=true;res[i]=r;
+  $$('#opts .opt').forEach(x=>{x.disabled=true;if(!x.matches('.ok,.no'))x.classList.add('dim')});
+  if(r==='first'){stars++;flyStar(from||$('#opts'))}
+  if(r!=='shown')sfx('ok');
+  moveAnt(i+1);feedback(r);
+}
+
+/* sequencing question */
+function tapOrder(b){const k=+b.dataset.k,p=ord.indexOf(k);if(p>-1)ord.splice(p,1);else ord.push(k);b.classList.remove('no');paintOrder()}
+function paintOrder(){
+  $$('#opts .opt').forEach(b=>{const p=ord.indexOf(+b.dataset.k);b.querySelector('.badge').textContent=p>-1?p+1:'';b.classList.toggle('on',p>-1)});
+  const c=$('#checkBtn');if(c)c.disabled=ord.length<Q[i].o.length;
+}
+function checkOrder(){
+  const q=Q[i],bad=ord.findIndex((k,p)=>k!==p);
+  if(bad<0){$$('#opts .opt').forEach(b=>mark(b,'ok'));return finish(tries?'retry':'first',$('#opts'))}
+  tries++;sfx('no');
+  if(tries>=2){ord=q.o.map((_,k)=>k);$$('#opts .opt').forEach(b=>{b.classList.remove('no');mark(b,'ok')});paintOrder();return finish('shown')}
+  ord.forEach((k,p)=>{if(k!==p)mark($(`#opts .opt[data-k="${k}"]`),'no')});
+  q.wrong=[q.o[bad][2],q.o[bad][2]+30];
+  ord=[];feedback('try');paintOrder();
+}
+
+function next(){if(syn)syn.cancel();i++;if(i>=N)return end();render()}
+
+function end(){
+  show('end');sfx('win');
+  $('#eStars').innerHTML=Q.map((_,k)=>`<svg class="${k<stars?'on':''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>`).join('');
+  $('#eScore').textContent=`Kelas kita kumpul ${stars} bintang daripada ${N}!`;
+  $('#eMsg').textContent=stars>=8?'Hebat! Kamu semua menonton dengan teliti.':stars>=5?'Bagus! Jom tonton semula bahagian yang kita terlepas.':'Jom tonton cerita sekali lagi, kemudian main semula!';
+  burst();
+}
+
+function flyStar(from){
+  const pill=$('#starPill');
+  const done_=()=>{$('#starN').textContent=stars;pill.classList.remove('pop');void pill.offsetWidth;pill.classList.add('pop')};
+  if(reduce||!from||!from.animate)return done_();
+  const a=from.getBoundingClientRect(),z=pill.getBoundingClientRect(),s=document.createElement('div');
+  s.className='fly';s.innerHTML='<svg viewBox="0 0 24 24"><use href="#i-star"/></svg>';document.body.appendChild(s);
+  const x0=a.left+a.width/2-22,y0=a.top+a.height/2-22,x1=z.left+10,y1=z.top+1;
+  s.animate([{transform:`translate(${x0}px,${y0}px) scale(1.6)`},{transform:`translate(${x1}px,${y1}px) scale(.7)`}],{duration:800,easing:'cubic-bezier(.6,-.3,.4,1)'}).onfinish=()=>{s.remove();done_()};
+}
+function burst(){
+  const box=$('#end');box.querySelectorAll('.conf').forEach(n=>n.remove());
+  if(reduce)return;
+  for(let n=0;n<20;n++){const s=document.createElement('span');s.className='conf';s.style.left=(Math.random()*96+2)+'%';s.style.animationDelay=(Math.random()*1.2).toFixed(2)+'s';s.style.setProperty('--r',(Math.random()*540|0)+'deg');s.innerHTML='<svg viewBox="0 0 24 24"><use href="#i-star"/></svg>';box.appendChild(s)}
+}
+
+/* video */
+function openClip(c){
+  if(syn)syn.cancel();
+  const base=`https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0&playsinline=1`;
+  dlg.dataset.mode=c?'clip':'full';
+  if(c){
+    $('#clipFrame').src=`${base}&start=${c[0]}&end=${c[1]}`;
+    $('#clipTitle').textContent=`Tonton semula: ${fmt(c[0])} hingga ${fmt(c[1])}`;
+    $('#clipLink').href=`https://www.youtube.com/watch?v=${VID}&t=${c[0]}s`;
+    $('#clipDone').textContent='Sudah tonton, jom cuba';
+  }else{
+    $('#clipFrame').src=base;
+    $('#clipTitle').textContent='Video cerita: Semut, Merpati dan Gajah';
+    $('#clipLink').href=`https://www.youtube.com/watch?v=${VID}`;
+    $('#clipDone').textContent=$('#start').hidden?'Tutup video':'Sudah tonton, jom mula kuiz';
+  }
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+}
+dlg.addEventListener('close',()=>{$('#clipFrame').src='about:blank';const n=$('#nextBtn');if(n&&!$('#quiz').hidden)n.focus({preventScroll:true})});
+
+/* read aloud, only when the device has a Malay or Indonesian voice */
+function pickVoice(){if(!syn)return;const v=syn.getVoices();voice=v.find(x=>/^ms/i.test(x.lang))||v.find(x=>/^id/i.test(x.lang))||null;$('#speakBtn').hidden=!voice}
+if(syn){pickVoice();syn.addEventListener('voiceschanged',pickVoice)}
+function speak(){
+  if(!voice||$('#quiz').hidden)return;
+  syn.cancel();
+  const q=Q[i],parts=[q.q,...$$('#opts .opt .lbl').map((l,n)=>q.t==='order'?l.textContent:`${n+1}. ${l.textContent}`)];
+  const u=new SpeechSynthesisUtterance(parts.join('. '));u.voice=voice;u.lang=voice.lang;u.rate=.85;syn.speak(u);
+}
+
+/* sound effects, made in the browser */
+function paintSnd(){const b=$('#soundBtn');b.setAttribute('aria-pressed',String(snd));b.querySelector('use').setAttribute('href',snd?'#i-speaker':'#i-mute');b.querySelector('span').textContent=snd?'Bunyi':'Senyap'}
+function sfx(kind){
+  if(!snd)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const seq={ok:[[660,0],[880,.12]],no:[[330,0],[247,.16]],win:[[523,0],[659,.14],[784,.28],[1047,.42]]}[kind];
+    seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.type=kind==='no'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.4)});
+  }catch(e){}
+}
+function toggleFs(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{$('#fsBtn span').textContent=document.fullscreenElement?'Keluar skrin penuh':'Skrin penuh'});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.clip)return openClip(b.dataset.clip.split(',').map(Number));
+  if(b.matches('#opts .opt')){if(!b.disabled&&!done)(Q[i].t==='order'?tapOrder(b):pick(b));return}
+  switch(b.id){
+    case 'nextBtn':next();break;
+    case 'checkBtn':checkOrder();break;
+    case 'clearBtn':ord=[];$$('#opts .opt.no').forEach(x=>x.classList.remove('no'));paintOrder();break;
+    case 'goBtn':case 'againBtn':startQuiz();break;
+    case 'watchBtn':case 'fullBtn':openClip(null);break;
+    case 'homeBtn':show('start');break;
+    case 'soundBtn':snd=!snd;store.set('snd',snd);paintSnd();sfx('ok');break;
+    case 'fsBtn':toggleFs();break;
+    case 'speakBtn':speak();break;
+    case 'clipClose':dlg.close();break;
+    case 'clipDone':{const full=dlg.dataset.mode==='full'&&!$('#start').hidden;dlg.close();if(full)startQuiz();break}
+  }
+});
+
+/* teacher keyboard: 1-4 answer, Enter or right arrow next, V replay, D read aloud, F full screen */
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||dlg.open)return;
+  const k=e.key.toLowerCase();
+  if(k==='f'){toggleFs();return}
+  if($('#quiz').hidden)return;
+  const onBtn=e.target.closest&&e.target.closest('button');
+  if(/^[1-4]$/.test(k)){const b=$$('#opts .opt')[+k-1];if(b&&!b.disabled&&!done)b.click()}
+  else if(k==='arrowright'||(k==='enter'&&!onBtn)){const c=$('#checkBtn'),n=$('#nextBtn')||(c&&!c.disabled?c:null);if(n){e.preventDefault();n.click()}}
+  else if(k==='v'){const c=$('#fb [data-clip]');if(c)c.click()}
+  else if(k==='d')speak();
+});
+
+paintSnd();
+if(!document.documentElement.requestFullscreen)$('#fsBtn').hidden=true;
+fit();
+}
+</script>
+</body>
+</html>
