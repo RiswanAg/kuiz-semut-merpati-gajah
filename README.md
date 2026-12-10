@@ -2,7 +2,9 @@
 
 Kuiz bergambar untuk kanak-kanak (5 hingga 9 tahun) tentang video animasi
 [Semut, Merpati dan Gajah](https://www.youtube.com/watch?v=bO_y7lC1_8k).
-Dibina untuk dimainkan bersama di skrin projektor.
+Dibina untuk dimainkan bersama di skrin projektor sebagai **Misi Selamatkan Semut**:
+setiap soalan yang dijawab membina satu daun di atas sungai, dan semut melompat
+dari daun ke daun sehingga sampai ke sarangnya.
 
 **Main kuiz:** https://kuiz-semut-merpati-gajah.netlify.app
 (atau https://riswanag.github.io/kuiz-semut-merpati-gajah/)
@@ -10,7 +12,7 @@ Dibina untuk dimainkan bersama di skrin projektor.
 ## Cara guna
 
 1. Buka pautan di atas pada komputer yang disambung ke projektor.
-2. Tunjukkan video cerita kepada murid, kemudian tekan **Mula kuiz**.
+2. Tunjukkan video cerita kepada murid, kemudian tekan **Mula misi**.
 3. Murid sebut nombor jawapan, cikgu tekan jawapan itu.
 4. Jika salah, murid cuba sekali lagi. Selepas itu jawapan yang betul ditunjukkan.
 
