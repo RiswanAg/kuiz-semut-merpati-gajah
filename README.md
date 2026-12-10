@@ -3,8 +3,8 @@
 Kuiz bergambar untuk kanak-kanak (5 hingga 9 tahun) tentang video animasi
 [Semut, Merpati dan Gajah](https://www.youtube.com/watch?v=bO_y7lC1_8k).
 Dibina untuk dimainkan bersama di skrin projektor sebagai **Misi Selamatkan Semut**:
-setiap soalan yang dijawab membina satu daun di atas sungai, dan semut melompat
-dari daun ke daun sehingga sampai ke sarangnya.
+semut terkandas di atas batu di tengah sungai. Setiap soalan yang dijawab membina
+satu daun, dan semut melompat dari daun ke daun sehingga sampai ke sarangnya.
 
 **Main kuiz:** https://kuiz-semut-merpati-gajah.netlify.app
 (atau https://riswanag.github.io/kuiz-semut-merpati-gajah/)
