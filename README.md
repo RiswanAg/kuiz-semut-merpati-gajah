@@ -8,7 +8,7 @@ berlaku: semut jumpa rambutan, jatuh ke sungai, merpati menolong, semut menggigi
 pemburu, gajah memijak sarang, Sang Kancil memberi nasihat, semut-semut bersatu, dan
 sarang dibina semula. Babak yang menjawab soalan seterusnya tidak ditunjukkan dahulu.
 
-**Main kuiz:** https://kuiz-semut-merpati-gajah.netlify.app
+**Main kuiz:** https://kuiz-semut-merpati-gajah.pages.dev
 (atau https://riswanag.github.io/kuiz-semut-merpati-gajah/)
 
 ## Cara guna
