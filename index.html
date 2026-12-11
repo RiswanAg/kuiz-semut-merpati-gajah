@@ -43,11 +43,12 @@ body.in-quiz .brand span{display:none}
 body.in-quiz .brand svg{width:48px;height:48px}
 body.in-quiz .pill{border-color:#fff;box-shadow:0 4px 0 rgba(12,70,110,.28)}
 /* the story stage above every question: each answer plays the next part of the story */
-.mission{position:relative;flex:none;height:clamp(200px,40vh,440px);background:#86d3eb;overflow:hidden}
+.mission{position:relative;flex:none;height:clamp(200px,40vh,440px);background:#4cb6df;overflow:hidden}
 .band{position:absolute;inset:0;width:100%;height:100%;display:block}
 .waves{animation:drift 6s linear infinite}
 .gone{opacity:0}
 .fx,.say,.drop,#nestUp{transform-box:fill-box;transform-origin:50% 100%}
+#stage :is(.fx,#nestUp,#nestFlat,#raft,#floatR,#arrow,#fruits){filter:url(#ink)}
 .flip.turn{transform:scale(-1,1)}
 .hop{animation:hop .55s ease-out}
 .wait{animation:wait 1.6s ease-in-out infinite}
@@ -271,15 +272,15 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
 
 <svg class="sprite" aria-hidden="true" focusable="false">
 <defs>
-  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86d3eb"/><stop offset="1" stop-color="#dcf3f6"/></linearGradient>
+  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cb6df"/><stop offset="1" stop-color="#b6e5f0"/></linearGradient>
   <linearGradient id="gGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c" stop-opacity=".8"/><stop offset=".55" stop-color="#ffb46b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity=".25"/></linearGradient>
   <radialGradient id="gSun"><stop offset="0" stop-color="#fff7cf"/><stop offset=".4" stop-color="#ffdb66" stop-opacity=".85"/><stop offset="1" stop-color="#ffdb66" stop-opacity="0"/></radialGradient>
-  <linearGradient id="gRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c4e8"/><stop offset="1" stop-color="#2b8cc2"/></linearGradient>
+  <linearGradient id="gRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aaedd"/><stop offset="1" stop-color="#2b8cc2"/></linearGradient>
   <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9c5e"/><stop offset="1" stop-color="#257a47"/></linearGradient>
   <radialGradient id="gAnt" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#cf7444"/><stop offset=".55" stop-color="#8e3f25"/><stop offset="1" stop-color="#561f11"/></radialGradient>
   <radialGradient id="gDove" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#edf2f8"/><stop offset="1" stop-color="#c3d0df"/></radialGradient>
   <linearGradient id="gWing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6edf5"/><stop offset="1" stop-color="#aebdd0"/></linearGradient>
-  <radialGradient id="gEle" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#c6d2e3"/><stop offset=".55" stop-color="#95a4bb"/><stop offset="1" stop-color="#6a7a92"/></radialGradient>
+  <radialGradient id="gEle" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#b2c2da"/><stop offset=".55" stop-color="#8195b3"/><stop offset="1" stop-color="#56698a"/></radialGradient>
   <radialGradient id="gKan" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#e4aa6c"/><stop offset=".6" stop-color="#b97a3e"/><stop offset="1" stop-color="#875024"/></radialGradient>
   <radialGradient id="gPad" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#9ad874"/><stop offset=".6" stop-color="#4caf50"/><stop offset="1" stop-color="#2c843b"/></radialGradient>
 
@@ -325,14 +326,14 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
   </symbol>
   <symbol id="i-gajah" viewBox="0 0 120 120">
     <ellipse cx="60" cy="108" rx="46" ry="5" fill="#000" opacity=".14"/>
-    <path class="tail" style="transform-origin:22px 60px" d="M22 60q-10 6-8 18" stroke="#7d8ca3" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <rect class="lgA" style="transform-origin:37.5px 78px" x="30" y="76" width="15" height="28" rx="6" fill="#6f7f97"/><rect class="lgB" style="transform-origin:73.5px 78px" x="66" y="76" width="15" height="28" rx="6" fill="#6f7f97"/>
+    <path class="tail" style="transform-origin:22px 60px" d="M22 60q-10 6-8 18" stroke="#687b9b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect class="lgA" style="transform-origin:37.5px 78px" x="30" y="76" width="15" height="28" rx="6" fill="#5c6e8d"/><rect class="lgB" style="transform-origin:73.5px 78px" x="66" y="76" width="15" height="28" rx="6" fill="#5c6e8d"/>
     <ellipse cx="54" cy="64" rx="34" ry="26" fill="url(#gEle)"/><ellipse cx="44" cy="50" rx="14" ry="6" fill="#fff" opacity=".25"/>
-    <g class="lgB" style="transform-origin:47.5px 82px"><rect x="40" y="80" width="15" height="26" rx="6" fill="#8191a9"/><g fill="#eef1f5"><ellipse cx="44" cy="104" rx="3" ry="1.6"/><ellipse cx="51" cy="104" rx="3" ry="1.6"/></g></g>
-    <g class="lgA" style="transform-origin:81.5px 82px"><rect x="74" y="80" width="15" height="26" rx="6" fill="#8191a9"/><g fill="#eef1f5"><ellipse cx="78" cy="104" rx="3" ry="1.6"/><ellipse cx="85" cy="104" rx="3" ry="1.6"/></g></g>
-    <path class="trunk" style="transform-origin:100px 58px" d="M100 58q12 12 6 30-2 8 6 8" stroke="#95a4bb" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <g class="lgB" style="transform-origin:47.5px 82px"><rect x="40" y="80" width="15" height="26" rx="6" fill="#7083a3"/><g fill="#eef1f5"><ellipse cx="44" cy="104" rx="3" ry="1.6"/><ellipse cx="51" cy="104" rx="3" ry="1.6"/></g></g>
+    <g class="lgA" style="transform-origin:81.5px 82px"><rect x="74" y="80" width="15" height="26" rx="6" fill="#7083a3"/><g fill="#eef1f5"><ellipse cx="78" cy="104" rx="3" ry="1.6"/><ellipse cx="85" cy="104" rx="3" ry="1.6"/></g></g>
+    <path class="trunk" style="transform-origin:100px 58px" d="M100 58q12 12 6 30-2 8 6 8" stroke="#8195b3" stroke-width="11" fill="none" stroke-linecap="round"/>
     <circle cx="88" cy="48" r="22" fill="url(#gEle)"/>
-    <g class="ear" style="transform-origin:88px 48px"><ellipse cx="76" cy="50" rx="14" ry="19" fill="#7d8ca3"/><ellipse cx="77" cy="51" rx="8" ry="12" fill="#e8aab6"/></g>
+    <g class="ear" style="transform-origin:88px 48px"><ellipse cx="76" cy="50" rx="14" ry="19" fill="#687b9b"/><ellipse cx="77" cy="51" rx="8" ry="12" fill="#e8aab6"/></g>
     <path d="M96 66q6 8 16 5" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
     <g class="eyes"><circle cx="96" cy="42" r="3.8" fill="#1d1d1d"/><circle cx="97.3" cy="40.7" r="1.3" fill="#fff"/></g>
     <path class="eo" opacity="0" d="M92 38.5l6 3.5-6 3.5" stroke="#1d1d1d" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -449,8 +450,8 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
     <rect width="1200" height="430" fill="url(#gSky)"/>
     <circle cx="1040" cy="92" r="130" fill="url(#gSun)"/><circle cx="1040" cy="92" r="46" fill="#ffe17a"/>
     <g fill="#fff" opacity=".9"><ellipse cx="760" cy="76" rx="58" ry="20"/><ellipse cx="800" cy="64" rx="40" ry="24"/><ellipse cx="400" cy="100" rx="50" ry="16"/><ellipse cx="432" cy="90" rx="32" ry="18"/></g>
-    <path d="M0 236C160 170 300 214 440 192s280-52 440 4 220-28 320 4v230H0z" fill="#a6dcb0"/>
-    <g fill="#7cc690"><circle cx="520" cy="190" r="26"/><circle cx="556" cy="176" r="30"/><circle cx="596" cy="188" r="24"/><circle cx="940" cy="188" r="28"/><circle cx="980" cy="176" r="34"/><circle cx="1020" cy="190" r="26"/><circle cx="1120" cy="190" r="30"/><circle cx="1160" cy="182" r="24"/></g>
+    <path d="M0 236C160 170 300 214 440 192s280-52 440 4 220-28 320 4v230H0z" fill="#86c995"/>
+    <g fill="#5db372"><circle cx="520" cy="190" r="26"/><circle cx="556" cy="176" r="30"/><circle cx="596" cy="188" r="24"/><circle cx="940" cy="188" r="28"/><circle cx="980" cy="176" r="34"/><circle cx="1020" cy="190" r="26"/><circle cx="1120" cy="190" r="30"/><circle cx="1160" cy="182" r="24"/></g>
     <path d="M0 290c200-54 400-8 600-32s360-32 600 8v164H0z" fill="#58b274"/>
     <path d="M0 336c250-36 480-2 700-16s300-24 500-2v112H0z" fill="url(#gGround)"/>
     <path d="M0 372c220-30 400 32 620 4s340-32 580 8v46H0z" fill="url(#gRiver)"/>
@@ -499,7 +500,7 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
   <section id="quiz" class="quiz" hidden>
     <div class="mission" aria-hidden="true">
       <svg class="band" id="band" viewBox="0 0 1200 270" preserveAspectRatio="xMidYMax slice">
-        <defs><clipPath id="cpRiver"><path d="M240 222H580V270H240z"/></clipPath></defs>
+        <defs><filter id="ink" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="d"/><feFlood flood-color="#2a1f33"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="cpRiver"><path d="M240 222H580V270H240z"/></clipPath></defs>
         <g id="stage">
         <rect x="-40" y="-20" width="1280" height="310" fill="url(#gSky)"/>
         <rect id="glow" x="-40" y="-20" width="1280" height="310" fill="url(#gGlow)"/>
@@ -507,8 +508,8 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
         <g id="sun"><circle cx="640" cy="46" r="80" fill="url(#gSun)"/><circle cx="640" cy="46" r="26" fill="#ffe17a"/></g>
         <g id="clouds" fill="#fff" opacity=".9"><ellipse cx="360" cy="50" rx="46" ry="14"/><ellipse cx="388" cy="42" rx="28" ry="16"/><ellipse cx="880" cy="96" rx="44" ry="13"/><ellipse cx="904" cy="88" rx="26" ry="14"/></g>
         <g id="grey"><g fill="#97a3b9"><ellipse cx="300" cy="40" rx="96" ry="28"/><ellipse cx="352" cy="24" rx="58" ry="32"/><ellipse cx="246" cy="30" rx="46" ry="26"/><ellipse cx="640" cy="38" rx="118" ry="32"/><ellipse cx="596" cy="20" rx="62" ry="32"/><ellipse cx="690" cy="16" rx="70" ry="34"/><ellipse cx="962" cy="46" rx="100" ry="28"/><ellipse cx="1006" cy="28" rx="58" ry="30"/></g><g fill="#76829a"><ellipse cx="300" cy="58" rx="82" ry="13"/><ellipse cx="640" cy="60" rx="104" ry="14"/><ellipse cx="962" cy="64" rx="86" ry="12"/></g></g>
-        <path d="M-40 200C140 150 330 182 520 164s440-44 720 0v60H-40z" fill="#a6dcb0"/>
-        <g fill="#7cc690"><circle cx="470" cy="168" r="20"/><circle cx="500" cy="160" r="24"/><circle cx="780" cy="160" r="22"/><circle cx="812" cy="152" r="26"/><circle cx="1120" cy="166" r="22"/></g>
+        <path d="M-40 200C140 150 330 182 520 164s440-44 720 0v60H-40z" fill="#86c995"/>
+        <g fill="#5db372"><circle cx="470" cy="168" r="20"/><circle cx="500" cy="160" r="24"/><circle cx="780" cy="160" r="22"/><circle cx="812" cy="152" r="26"/><circle cx="1120" cy="166" r="22"/></g>
         <rect x="230" y="222" width="360" height="60" fill="url(#gRiver)"/>
         <g clip-path="url(#cpRiver)"><g class="waves" stroke="#d4f2fb" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"><path d="M120 240q14-7 28 0M240 240q14-7 28 0M360 240q14-7 28 0M480 240q14-7 28 0M600 240q14-7 28 0M720 240q14-7 28 0M180 253q14-7 28 0M300 253q14-7 28 0M420 253q14-7 28 0M540 253q14-7 28 0M660 253q14-7 28 0M780 253q14-7 28 0M150 265q14-7 28 0M270 265q14-7 28 0M390 265q14-7 28 0M510 265q14-7 28 0M630 265q14-7 28 0M750 265q14-7 28 0"/></g></g>
         <path d="M-40 218C80 212 180 214 246 222C262 230 274 248 282 282H-40z" fill="url(#gGround)"/>
@@ -539,7 +540,7 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
         <g id="arrow" class="gone"><path d="M6 0H-46" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M-48 0l11-6v12z" fill="#5d6670"/><path d="M6 0l7-6M6 0l7 6" stroke="#d8343f" stroke-width="3" stroke-linecap="round"/></g>
         <g id="sDove" class="gone"><g class="flip"><g class="fx"><g data-rig="i-merpati" transform="translate(-48 -88) scale(.83333)"/></g></g></g>
         </g>
-        <g id="bubble" class="say gone"><path id="bubbleBg" fill="#fff" stroke="#17573d" stroke-width="3.5" stroke-linejoin="round"/><text id="bubbleT" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="28"></text></g>
+        <g id="bubble" class="say gone"><path id="bubbleBg" fill="#fff" stroke="#17573d" stroke-width="4.5" stroke-linejoin="round"/><text id="bubbleT" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="33"></text></g>
       </svg>
     </div>
     <div class="qbody">
@@ -656,12 +657,12 @@ function say(t,who,alert){
   who=who||'ant';lastSay=[t,who,alert];
   const id=WHO[who],tx=el('bubbleT');tx.textContent=t;
   const [px,py]=A[id]||[600,200],o=ANCH[who],ax=px+o[0]*(turned(id)?-1:1),ay=py+o[1];
-  const w=Math.ceil(tx.getComputedTextLength())+44,h=52,r=18;
+  const w=Math.ceil(tx.getComputedTextLength())+48,h=60,r=20;
   let x=ax>640?ax+34-w:ax-34;x=Math.max(8,Math.min(1192-w,x));
   let y=ay-18-h;if(x<90||x+w>800)y=Math.max(y,70);y=Math.max(y,4);
   const bx=x+w,by=y+h,tc=Math.max(x+r+12,Math.min(bx-r-12,ax)),ty=Math.max(ay,by+12);
   el('bubbleBg').setAttribute('d',`M${x+r} ${y}H${bx-r}A${r} ${r} 0 0 1 ${bx} ${y+r}V${by-r}A${r} ${r} 0 0 1 ${bx-r} ${by}H${tc+11}L${ax} ${ty}L${tc-11} ${by}H${x+r}A${r} ${r} 0 0 1 ${x} ${by-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`);
-  tx.setAttribute('x',x+w/2);tx.setAttribute('y',y+36);
+  tx.setAttribute('x',x+w/2);tx.setAttribute('y',y+41);
   g.setAttribute('class','say'+(alert?' alert':''));void g.getBoundingClientRect();g.classList.add('popin');
 }
 if(document.fonts)document.fonts.ready.then(()=>{if(lastSay&&!$('#quiz').hidden)say(...lastSay)});
