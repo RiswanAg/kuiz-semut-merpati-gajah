@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a storybook read aloud to a class of 5 to 9 year olds: warm, chunky, never scolding
-   IDEA: Misi Selamatkan Semut: the quiz header is the river, every answer floats a leaf, the ant hops leaf to leaf home to its nest
-   PICTURE: the river scene from the story: ant on a leaf, dove on the rambutan branch, kancil, elephant
+   IDEA: Misi Selamatkan Semut: a story stage sits above every question and each answer plays the next part of the story (never the part the next question asks about)
+   PICTURE: the forest from the story: rambutan tree, river, the ants' nest; the dove, hunter, elephant and Sang Kancil come and go
    COLOUR and TYPE: sky blue and jungle green fields, rambutan red for actions, sun yellow stars; Baloo 2 headings, Andika body (made for early readers)
    LAYOUT: built for a 16:9 projector: one screen per question, no scrolling, keyboard for the teacher */
 :root{
@@ -42,30 +42,33 @@ body.in-quiz .brand{justify-content:center;width:60px;height:60px;padding:0;bord
 body.in-quiz .brand span{display:none}
 body.in-quiz .brand svg{width:48px;height:48px}
 body.in-quiz .pill{border-color:#fff;box-shadow:0 4px 0 rgba(12,70,110,.28)}
-.hud{color:var(--jungle);font:800 26px/1 "Baloo 2",sans-serif}
-.hud svg{width:34px;height:34px}
-.hud .wide{font:700 16px/1 "Andika",sans-serif}
-/* the rescue scene: rock, river, leaf bridge, nest */
+/* the story stage above every question: each answer plays the next part of the story */
 .mission{position:relative;flex:none;height:clamp(200px,40vh,440px);background:#86d3eb;overflow:hidden}
 .band{position:absolute;inset:0;width:100%;height:100%;display:block}
 .waves{animation:drift 6s linear infinite}
-.ghost{fill:rgba(255,255,255,.16);stroke:#fff;stroke-width:3;stroke-dasharray:7 8;opacity:.85;transition:opacity .3s}
-.pad,.land,.hopper,.say,.friends{transform-box:fill-box;transform-origin:50% 100%}
-.pad{opacity:0;transform-origin:center}
-.land{fill:none;stroke:#e2f6fc;stroke-width:4;opacity:0;transform-origin:center}
-.slot.on .ghost{opacity:0}
-.slot.on .pad{opacity:1;animation:fall .7s cubic-bezier(.5,0,.6,1.25) both}
-.slot.on .land{animation:ripple .9s ease-out .55s forwards}
-#tAnt{transition:transform .55s cubic-bezier(.45,0,.35,1)}
+.gone{opacity:0}
+.fx,.say,.drop,#nestUp{transform-box:fill-box;transform-origin:50% 100%}
+.flip.turn{transform:scale(-1,1)}
 .hop{animation:hop .55s ease-out}
 .wait{animation:wait 1.6s ease-in-out infinite}
 .worry{animation:shake .45s}
-.home{animation:hop .45s ease-out 4}
+.walk{animation:walk .32s ease-in-out infinite}
+.swim{animation:swim 1.1s ease-in-out infinite}
+.sad{animation:sad 2.2s ease-in-out infinite}
+.cheer{animation:hop .6s ease-out infinite}
+.flap{animation:flap .45s ease-in-out infinite}
+.stomp{animation:stomp .55s ease-in}
+.nod{animation:nod .6s ease-in-out 3}
+.ouch{animation:shake .4s 4}
+.grow{animation:popup .6s cubic-bezier(.3,1.6,.5,1) both}
+#fruits.sprout use{transform-box:fill-box;transform-origin:50% 50%;animation:popup .5s cubic-bezier(.3,1.6,.5,1) both}
+.dropping .drop{animation:dropin .7s ease-in both}
+.tear{opacity:0}
+.crying .tear{animation:tear 1.1s ease-in infinite}
+.quake{animation:quake .45s}
 .say text{fill:var(--jungle)}
 .say.alert text{fill:var(--red-d)}
 .say.popin{animation:popup .4s cubic-bezier(.3,1.6,.5,1)}
-.friends{opacity:0}
-.friends.on{opacity:1;animation:popup .6s cubic-bezier(.3,1.6,.5,1) both}
 #splash circle{opacity:0;fill:#e2f6fc}
 #splash.go circle{animation:spl .6s ease-out}
 .tools{display:flex;gap:8px;margin-left:auto;flex:none}
@@ -166,22 +169,27 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
 @keyframes pop{40%{transform:scale(1.3)}}
 @keyframes drift{to{transform:translateX(-120px)}}
 @keyframes float{from{transform:translateY(12px) scale(.2);opacity:0}}
-@keyframes fall{from{transform:translateY(-200px) rotate(-140deg) scale(.7);opacity:0}25%{opacity:1}}
 @keyframes hop{45%{transform:translateY(-46px) scaleY(1.05)}80%{transform:translateY(0) scaleY(.9)}}
 @keyframes wait{25%{transform:translateY(-5px) rotate(-5deg)}75%{transform:translateY(-5px) rotate(5deg)}}
 @keyframes popup{from{transform:scale(.2);opacity:0}}
 @keyframes spl{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
-@keyframes ripple{from{transform:scale(.55);opacity:.9}to{transform:scale(1.5);opacity:0}}
 @keyframes bubble{50%{transform:translateY(-6px)}}
-.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2.4s ease-out infinite}
-.ripple.r2{animation-delay:1.2s}
+@keyframes walk{50%{transform:translateY(-7px)}}
+@keyframes swim{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-7px) rotate(7deg)}}
+@keyframes sad{50%{transform:translateY(3px) scaleY(.94)}}
+@keyframes flap{50%{transform:translateY(-10px) rotate(-5deg)}}
+@keyframes stomp{40%{transform:translateY(-34px) rotate(-5deg)}80%{transform:translateY(3px) rotate(0)}}
+@keyframes nod{50%{transform:translateY(-5px) rotate(-4deg)}}
+@keyframes dropin{0%{transform:translateY(-160px)}60%{transform:translateY(0)}78%{transform:translateY(-16px)}100%{transform:translateY(0)}}
+@keyframes tear{from{transform:translate(0,0);opacity:1}to{transform:translate(3px,26px);opacity:0}}
+@keyframes quake{20%{transform:translate(-7px,3px)}50%{transform:translate(6px,-3px)}80%{transform:translate(-3px,2px)}}
 .bubble{animation:bubble 2.4s ease-in-out infinite}
 @keyframes fall{to{transform:translateY(calc(100svh + 60px)) rotate(var(--r));opacity:.3}}
 
 /* phones and portrait tablets: scroll instead of fitting one screen */
 @media (max-width:820px),(max-aspect-ratio:4/5){
   .quiz{height:auto;min-height:0}
-  .mission{height:clamp(190px,46vw,300px)}
+  .mission{height:clamp(110px,30vw,300px)}
   .opts.pic,.opts.order{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opts.tf{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opts.text{grid-template-columns:minmax(0,1fr)}
@@ -404,7 +412,6 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
 <header class="top">
   <button class="brand" id="homeBtn" aria-label="Kembali ke halaman utama"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-semut"/></svg><span>Semut, Merpati dan Gajah</span></button>
   <div class="tools">
-    <div class="pill hud" id="trail" hidden aria-live="polite"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-daun"/></svg><span id="leafN">0</span><span class="wide">daripada 10 daun</span></div>
     <div class="pill stars" id="starPill" hidden aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span id="starN">0</span><span class="wide" style="font:700 16px/1 Andika,sans-serif">bintang</span></div>
     <button class="pill" id="soundBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"/></svg><span class="wide">Bunyi</span></button>
     <button class="pill" id="fsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-full"/></svg><span class="wide">Skrin penuh</span></button>
@@ -413,18 +420,14 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
 
 <main>
   <section id="start" class="cover">
-    <svg class="scene" viewBox="0 0 1200 430" role="img" aria-label="Hutan dalam cerita: semut terkandas di atas batu di tengah sungai dan meminta tolong, merpati di dahan pokok rambutan, Sang Kancil dan gajah"><use href="#scene-art"/>
-      <ellipse class="ripple" cx="640" cy="414" rx="80" ry="10" fill="none" stroke="#d4f2fb" stroke-width="4"/>
-      <ellipse class="ripple r2" cx="640" cy="414" rx="80" ry="10" fill="none" stroke="#d4f2fb" stroke-width="4"/>
-      <path d="M580 412c0-21 25-33 60-33s60 12 60 33c-13 7-34 10-60 10s-47-3-60-10z" fill="#8a949f"/>
-      <path d="M596 396c11-8 27-12 43-12" stroke="#b9c2cb" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <g class="wait" style="transform-box:fill-box;transform-origin:50% 100%"><use href="#i-semut" x="584" y="290" width="112" height="112"/></g>
-      <g class="bubble"><path d="M498 226h284a18 18 0 0 1 18 18v20a18 18 0 0 1-18 18H676l-14 30-6-30H498a18 18 0 0 1-18-18v-20a18 18 0 0 1 18-18z" fill="#fff" stroke="#17573d" stroke-width="3.5" stroke-linejoin="round"/>
-      <text x="640" y="264" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="27" fill="#a3222b">Tolong! Saya terkandas!</text></g>
+    <svg class="scene" viewBox="0 0 1200 430" role="img" aria-label="Hutan dalam cerita: semut di tepi sungai, merpati di dahan pokok rambutan, Sang Kancil dan gajah"><use href="#scene-art"/>
+      <g class="wait" style="transform-box:fill-box;transform-origin:50% 100%"><use href="#i-semut" x="588" y="258" width="104" height="104"/></g>
+      <g class="bubble"><path d="M516 198H764A18 18 0 0 1 782 216V234A18 18 0 0 1 764 252H670L656 276L646 252H516A18 18 0 0 1 498 234V216A18 18 0 0 1 516 198Z" fill="#fff" stroke="#17573d" stroke-width="3.5" stroke-linejoin="round"/>
+      <text x="640" y="235" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="27" fill="#17573d">Jom ikut cerita saya!</text></g>
     </svg>
     <div class="cover-in">
       <h1>Misi Selamatkan Semut</h1>
-      <p class="lede">Alamak! Semut terkandas di atas batu di tengah sungai. Jawab 10 soalan tentang cerita Semut, Merpati dan Gajah. Setiap soalan menambah satu daun pada jambatan. Jom selamatkan semut!</p>
+      <p class="lede">Semut keluar mencari makanan. Apakah yang berlaku kepadanya? Jawab 10 soalan tentang cerita Semut, Merpati dan Gajah. Setiap jawapan menggerakkan cerita. Jom bantu semut!</p>
       <div class="cta">
         <button class="btn big" id="goBtn">Mula misi!</button>
       </div>
@@ -435,32 +438,42 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
   <section id="quiz" class="quiz" hidden>
     <div class="mission" aria-hidden="true">
       <svg class="band" id="band" viewBox="0 0 1200 270" preserveAspectRatio="xMidYMax slice">
-        <rect width="1200" height="270" fill="url(#gSky)"/>
-        <circle cx="1100" cy="54" r="96" fill="url(#gSun)"/><circle cx="1100" cy="54" r="32" fill="#ffe17a"/>
-        <g fill="#fff" opacity=".9"><ellipse cx="430" cy="66" rx="54" ry="17"/><ellipse cx="462" cy="56" rx="34" ry="20"/><ellipse cx="760" cy="84" rx="44" ry="14"/><ellipse cx="786" cy="76" rx="28" ry="15"/></g>
-        <path d="M0 152C180 114 340 142 520 126s380-34 680-4v60H0z" fill="#a6dcb0"/>
-        <g fill="#7cc690"><circle cx="560" cy="132" r="22"/><circle cx="592" cy="122" r="26"/><circle cx="626" cy="132" r="20"/><circle cx="860" cy="130" r="22"/><circle cx="892" cy="120" r="26"/></g>
-        <path d="M0 148c70-14 150-10 196 8 22 9 26 20 18 32H0z" fill="url(#gGround)"/>
-        <path d="M70 154c4-40-2-70 12-100l16 3c-8 32-2 62 2 97z" fill="#7a4a2a"/>
-        <g fill="#2a7f48"><circle cx="60" cy="62" r="40"/><circle cx="104" cy="48" r="42"/><circle cx="136" cy="78" r="30"/><circle cx="36" cy="92" r="26"/></g>
-        <g fill="#3a9a58"><circle cx="54" cy="50" r="20"/><circle cx="100" cy="36" r="22"/></g>
-        <use href="#i-rambutan" x="44" y="64" width="22" height="22"/><use href="#i-rambutan" x="92" y="44" width="20" height="20"/><use href="#i-rambutan" x="122" y="74" width="22" height="22"/>
-        <path d="M1200 144c-72-12-150-8-196 10-22 9-26 20-18 32h214z" fill="url(#gGround)"/>
-        <use href="#i-sarang" x="1056" y="40" width="128" height="128"/>
-        <g id="friends" class="friends"><use href="#i-semuts" x="1112" y="96" width="76" height="76"/></g>
-        <path d="M0 176c200-10 400 8 600 0s400-8 600 0v94H0z" fill="url(#gRiver)"/>
-        <g class="waves" stroke="#d4f2fb" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"><path d="M-240 198q16-8 32 0M-120 198q16-8 32 0M0 198q16-8 32 0M120 198q16-8 32 0M240 198q16-8 32 0M360 198q16-8 32 0M480 198q16-8 32 0M600 198q16-8 32 0M720 198q16-8 32 0M840 198q16-8 32 0M960 198q16-8 32 0M1080 198q16-8 32 0M1200 198q16-8 32 0M1320 198q16-8 32 0M-180 234q16-8 32 0M-60 234q16-8 32 0M60 234q16-8 32 0M180 234q16-8 32 0M300 234q16-8 32 0M420 234q16-8 32 0M540 234q16-8 32 0M660 234q16-8 32 0M780 234q16-8 32 0M900 234q16-8 32 0M1020 234q16-8 32 0M1140 234q16-8 32 0M1260 234q16-8 32 0M1380 234q16-8 32 0M-216 258q16-8 32 0M-96 258q16-8 32 0M24 258q16-8 32 0M144 258q16-8 32 0M264 258q16-8 32 0M384 258q16-8 32 0M504 258q16-8 32 0M624 258q16-8 32 0M744 258q16-8 32 0M864 258q16-8 32 0M984 258q16-8 32 0M1104 258q16-8 32 0M1224 258q16-8 32 0M1344 258q16-8 32 0"/></g>
-        <ellipse cx="200" cy="226" rx="74" ry="10" fill="#1f6a96" opacity=".35"/>
-        <ellipse class="ripple" cx="200" cy="228" rx="82" ry="12" fill="none" stroke="#d4f2fb" stroke-width="4"/>
-        <ellipse class="ripple r2" cx="200" cy="228" rx="82" ry="12" fill="none" stroke="#d4f2fb" stroke-width="4"/>
-        <path d="M136 224c0-24 26-38 64-38s64 14 64 38c-14 8-36 11-64 11s-50-3-64-11z" fill="#8a949f"/>
-        <path d="M154 206c12-10 30-14 48-14" stroke="#b9c2cb" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <g id="tSlots"></g>
+        <defs><clipPath id="cpRiver"><path d="M240 222H580V270H240z"/></clipPath></defs>
+        <g id="stage">
+        <rect x="-40" y="-20" width="1280" height="310" fill="url(#gSky)"/>
+        <circle cx="640" cy="46" r="80" fill="url(#gSun)"/><circle cx="640" cy="46" r="26" fill="#ffe17a"/>
+        <g fill="#fff" opacity=".9"><ellipse cx="360" cy="50" rx="46" ry="14"/><ellipse cx="388" cy="42" rx="28" ry="16"/><ellipse cx="880" cy="96" rx="44" ry="13"/><ellipse cx="904" cy="88" rx="26" ry="14"/></g>
+        <path d="M-40 200C140 150 330 182 520 164s440-44 720 0v60H-40z" fill="#a6dcb0"/>
+        <g fill="#7cc690"><circle cx="470" cy="168" r="20"/><circle cx="500" cy="160" r="24"/><circle cx="780" cy="160" r="22"/><circle cx="812" cy="152" r="26"/><circle cx="1120" cy="166" r="22"/></g>
+        <rect x="230" y="222" width="360" height="60" fill="url(#gRiver)"/>
+        <g clip-path="url(#cpRiver)"><g class="waves" stroke="#d4f2fb" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"><path d="M120 240q14-7 28 0M240 240q14-7 28 0M360 240q14-7 28 0M480 240q14-7 28 0M600 240q14-7 28 0M720 240q14-7 28 0M180 253q14-7 28 0M300 253q14-7 28 0M420 253q14-7 28 0M540 253q14-7 28 0M660 253q14-7 28 0M780 253q14-7 28 0M150 265q14-7 28 0M270 265q14-7 28 0M390 265q14-7 28 0M510 265q14-7 28 0M630 265q14-7 28 0M750 265q14-7 28 0"/></g></g>
+        <path d="M-40 218C80 212 180 214 246 222C262 230 274 248 282 282H-40z" fill="url(#gGround)"/>
+        <path d="M1240 214C1000 210 760 212 600 216C576 222 560 242 552 282H1240z" fill="url(#gGround)"/>
+        <path d="M120 224c6-40 4-90 10-138h22c2 48 4 98 12 138z" fill="#7a4a2a"/>
+        <path d="M150 146c50-10 110-16 172-18" stroke="#7a4a2a" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <g fill="#2a7f48"><circle cx="80" cy="92" r="46"/><circle cx="140" cy="58" r="56"/><circle cx="208" cy="78" r="50"/><circle cx="256" cy="110" r="30"/><circle cx="40" cy="120" r="30"/></g>
+        <g fill="#3a9a58"><circle cx="122" cy="44" r="28"/><circle cx="196" cy="62" r="24"/><circle cx="70" cy="80" r="20"/></g>
+        <g id="fruits" class="gone"><use href="#i-rambutan" x="62" y="88" width="28" height="28" style="animation-delay:0s"/><use href="#i-rambutan" x="109" y="56" width="28" height="28" style="animation-delay:0.08s"/><use href="#i-rambutan" x="156" y="84" width="28" height="28" style="animation-delay:0.16s"/><use href="#i-rambutan" x="200" y="48" width="28" height="28" style="animation-delay:0.24s"/><use href="#i-rambutan" x="224" y="96" width="28" height="28" style="animation-delay:0.32s"/><use href="#i-rambutan" x="84" y="26" width="28" height="28" style="animation-delay:0.4s"/></g>
+        <g id="nestUp"><use href="#i-sarang" x="935" y="109" width="130" height="130"/></g>
+        <g id="nestFlat" class="gone"><path d="M934 226c4-12 18-18 36-17 12-9 32-10 46-2 18-4 38 2 46 19z" fill="#b98a55"/><path d="M956 214q20-8 40-6" stroke="#d6aa72" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#a77a48"><circle cx="924" cy="222" r="6"/><circle cx="1076" cy="221" r="7"/><circle cx="1090" cy="224" r="4"/></g><g fill="#5e3f22"><ellipse cx="990" cy="218" rx="7" ry="4"/><ellipse cx="1030" cy="214" rx="5" ry="3"/></g></g>
+        <g id="sEle" class="gone"><g class="flip"><g class="fx"><use href="#i-gajah" transform="scale(-1 1)" x="-120" y="-216" width="240" height="240"/></g></g></g>
+        <g id="sKancil" class="gone"><g class="fx"><use href="#i-kancil" x="-65" y="-115" width="130" height="130"/></g></g>
+        <g id="f0" class="gone"><g class="fx"><use href="#i-semut" x="-22" y="-39" width="44" height="44"/></g></g><g id="f1" class="gone"><g class="fx"><use href="#i-semut" x="-22" y="-39" width="44" height="44"/></g></g><g id="f2" class="gone"><g class="fx"><use href="#i-semut" x="-22" y="-39" width="44" height="44"/></g></g><g id="f3" class="gone"><g class="fx"><use href="#i-semut" x="-22" y="-39" width="44" height="44"/></g></g><g id="f4" class="gone"><g class="fx"><use href="#i-semut" x="-22" y="-39" width="44" height="44"/></g></g>
+        <g fill="#2f8a4e"><circle cx="618" cy="208" r="24"/><circle cx="648" cy="196" r="32"/><circle cx="680" cy="210" r="22"/></g><g fill="#43a862"><circle cx="640" cy="184" r="14"/><circle cx="612" cy="202" r="9"/></g>
+        <g id="sHunter" class="gone"><g class="fx"><use href="#i-pemburu" x="-60" y="-108" width="120" height="120"/><g transform="translate(-34 -62) rotate(8)"><path d="M0-32Q-22 0 0 32" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0-32V32" stroke="#efe9d8" stroke-width="1.8"/><g id="nock"><path d="M6 0H-46" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M-48 0l11-6v12z" fill="#5d6670"/><path d="M6 0l7-6M6 0l7 6" stroke="#d8343f" stroke-width="3" stroke-linecap="round"/></g></g></g></g>
+        <g id="raft" class="gone"><path d="M-48 0Q-14-16 48-3Q12 14-48 0z" fill="url(#gPad)"/><path d="M-40 0Q2-5 42-2M-48 0l-10 4" stroke="#2a7a3a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <g id="floatR" class="gone"><use href="#i-rambutan" x="-17" y="-26" width="34" height="34"/></g>
+        <g id="sAnt"><g class="flip"><g class="fx">
+          <use href="#i-semut" x="-52" y="-91" width="104" height="104"/>
+          <g id="carry" class="gone"><g class="drop"><use href="#i-rambutan" x="33" y="-50" width="38" height="38"/></g></g>
+          <path class="tear" d="M28-38q-5 8 0 11 5-3 0-11z" fill="#5cc0f0"/>
+        </g></g></g>
+        <path d="M252 228H568L550 270H282z" fill="#2b8cc2" opacity=".55"/><path d="M252 228H568" stroke="#d4f2fb" stroke-width="3" opacity=".7"/>
         <g id="splash"><circle r="8" style="--dx:-56px;--dy:-60px"/><circle r="6" style="--dx:-28px;--dy:-84px"/><circle r="7" style="--dx:30px;--dy:-80px"/><circle r="8" style="--dx:58px;--dy:-56px"/><circle r="5" style="--dx:4px;--dy:-96px"/></g>
-        <g id="tAnt">
-          <g class="hopper"><use href="#i-semut" x="-56" y="-98" width="112" height="112"/></g>
-          <g id="bubble" class="say"><path id="bubbleBg" fill="#fff" stroke="#17573d" stroke-width="3.5" stroke-linejoin="round"/><text id="bubbleT" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="30"></text></g>
+        <g id="arrow" class="gone"><path d="M6 0H-46" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M-48 0l11-6v12z" fill="#5d6670"/><path d="M6 0l7-6M6 0l7 6" stroke="#d8343f" stroke-width="3" stroke-linecap="round"/></g>
+        <g id="sDove" class="gone"><g class="flip"><g class="fx"><use href="#i-merpati" x="-48" y="-88" width="100" height="100"/></g></g></g>
         </g>
+        <g id="bubble" class="say gone"><path id="bubbleBg" fill="#fff" stroke="#17573d" stroke-width="3.5" stroke-linejoin="round"/><text id="bubbleT" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="28"></text></g>
       </svg>
     </div>
     <div class="qbody">
@@ -487,7 +500,7 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
         <svg viewBox="0 0 120 120"><use href="#i-kancil"/></svg><svg viewBox="0 0 120 120"><use href="#i-gajah"/></svg>
       </div>
       <h1>Misi berjaya!</h1>
-      <p class="saved">Semut selamat pulang ke sarang. Terima kasih, kawan-kawan!</p>
+      <p class="saved">Sarang semut sudah dibina semula. Semua berkawan!</p>
       <div class="bigstars" id="eStars"></div>
       <p class="score" id="eScore"></p>
       <p class="msg" id="eMsg"></p>
@@ -515,12 +528,12 @@ const Q=[
   {t:'text',art:'kancil',q:'Apakah pengajaran cerita ini?',o:[['Jangan pandang rendah orang lain'],['Yang besar selalu menang'],['Tidak perlu menolong kawan']],ex:'Kecil bukan bermakna lemah. Setiap makhluk ada kelebihan sendiri, jadi kita mesti menghormati semua orang.'}
 ];
 const N=Q.length;
-const PRAISE=['Betul! Satu daun untuk jambatan semut.','Tepat sekali! Semut melompat ke depan.','Hebat! Jambatan daun makin panjang.','Syabas! Semut makin dekat dengan sarang.','Pandainya! Satu lagi daun terapung.'];
+const PRAISE=['Betul! Jom lihat apa yang berlaku.','Tepat sekali! Cerita bersambung.','Hebat! Kamu ingat ceritanya.','Syabas! Betul sekali.','Pandainya! Jom teruskan cerita.'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem('ksmg-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ksmg-'+k,JSON.stringify(v))}catch(e){}}};
 const syn=window.speechSynthesis||null;
-let i=0,res=[],tries=0,done=false,ord=[],stars=0,TL=0,voice=null,snd=store.get('snd',true),ac=null;
+let i=0,res=[],tries=0,done=false,ord=[],stars=0,voice=null,snd=store.get('snd',true),ac=null;
 
 /* scene: fill the width on 16:9 screens, keep the ground in view on tall ones */
 const fit=()=>{
@@ -532,58 +545,199 @@ const sceneObs=new ResizeObserver(fit);$$('.cover,.mission').forEach(c=>sceneObs
 function show(id){
   for(const s of ['start','quiz','end'])$('#'+s).hidden=s!==id;
   document.body.classList.toggle('in-quiz',id==='quiz');
-  $('#trail').hidden=$('#starPill').hidden=id!=='quiz';
-  if(id==='quiz'&&!TL)buildTrail();
+  $('#starPill').hidden=id!=='quiz';
+  if(id!=='quiz'){T.forEach(clearTimeout);T=[]}
   if(syn)syn.cancel();
   fit();window.scrollTo(0,0);
 }
 
-/* the rescue: the ant is stranded on a rock; every question floats a leaf, the ant hops leaf to leaf home */
-const SX=k=>300+(k-1)*680/9, ROCK=[200,194], HOME=[1030,150];
-const CHEER=['Yeay, satu daun!','Lagi, lagi!','Saya makin dekat!','Hebat, kawan-kawan!','Terima kasih!'];
-let antAt=0,antT=[],lastSay=null;
-function buildTrail(){
-  $('#tSlots').innerHTML=Array.from({length:N},(_,n)=>`<g class="slot" data-n="${n+1}" transform="translate(${SX(n+1).toFixed(1)} 232)"><ellipse class="land" rx="46" ry="14"/><ellipse class="ghost" rx="36" ry="12"/><g class="pad"><path d="M0 0L37-4A38 13 0 1 0 37 4Z" fill="url(#gPad)"/><path d="M-30 0H22M-12 0l-8-7M4 0l-7 8M14 0l-6-6" stroke="#2a7a3a" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>`).join('');
-  TL=1;
+/* the story stage: each answer plays the next part of the story, never the part the next question asks about.
+   state 2i is the scene while question i is asked, 2i+1 the scene after it is answered */
+const G=224,SWIM=[400,252],HOVER=[440,124],BRANCH=[316,126],PERCH=[1000,140];
+const EAR=[[994,96],[1016,82],[1032,106],[1000,126],[1024,132]],FLOOR=[[925,G],[955,G],[985,G],[1015,G],[1045,G]];
+const WHO={ant:'sAnt',dove:'sDove',hunter:'sHunter',ele:'sEle',kancil:'sKancil'};
+const ANCH={ant:[28,-80],dove:[52,-48],hunter:[0,-118],ele:[-96,-70],kancil:[36,-100]};
+const el=id=>document.getElementById(id),A={};
+let cur=-1,T=[],lastSay=null;
+const at=(ms,f)=>T.push(setTimeout(f,ms));
+function P(id,x,y,ms,ease,rot){
+  const e=el(id);A[id]=[x,y];
+  e.style.transition=ms?`transform ${ms}ms ${ease||'cubic-bezier(.45,0,.35,1)'},opacity .35s`:'none';
+  e.style.transform=`translate(${x}px,${y}px)`+(rot!=null?` rotate(${rot}deg)`:'');
+  if(!ms)void e.getBoundingClientRect();
 }
-const antXY=n=>n<=0?ROCK:n>N?HOME:[SX(n),226];
-function antCls(c){const h=$('#tAnt .hopper');h.setAttribute('class','hopper');void h.getBoundingClientRect();if(c)h.classList.add(c)}
-function say(t,alert){
-  lastSay=[t,alert];
-  const g=$('#bubble'),tx=$('#bubbleT');tx.textContent=t;
-  const w=Math.ceil(tx.getComputedTextLength())+44,h=56,flip=antXY(antAt)[0]>720,x=flip?-58-w:58,y=antAt>N?-74:-124;
-  tx.setAttribute('x',x+w/2);tx.setAttribute('y',y+38);
-  const r=18,bx=x+w,by=y+h,
-    right=flip?`V${y+22}L${bx+26} ${y+48}L${bx} ${by-r}`:`V${by-r}`,
-    left=flip?`V${y+r}`:`L${x-26} ${y+48}L${x} ${y+22}V${y+r}`;
-  $('#bubbleBg').setAttribute('d',`M${x+r} ${y}H${bx-r}A${r} ${r} 0 0 1 ${bx} ${y+r}${right}A${r} ${r} 0 0 1 ${bx-r} ${by}H${x+r}A${r} ${r} 0 0 1 ${x} ${by-r}${left}A${r} ${r} 0 0 1 ${x+r} ${y}Z`);
+function V(id,on){el(id).classList.toggle('gone',!on)}
+function F(id,c){const h=el(id).querySelector('.fx');h.setAttribute('class','fx');void h.getBoundingClientRect();if(c)h.classList.add(c)}
+function face(id,on){const f=el(id).querySelector('.flip');if(f)f.classList.toggle('turn',!!on)}
+const turned=id=>!!el(id).querySelector('.flip.turn');
+function restart(e,c){e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)}
+function nest(up,anim){V('nestUp',up);V('nestFlat',!up);el('nestUp').classList.remove('grow');if(up&&anim)restart(el('nestUp'),'grow')}
+function splashAt(x,y){const sp=el('splash');sp.style.transform=`translate(${x}px,${y}px)`;restart(sp,'go')}
+function quake(){restart(el('stage'),'quake')}
+function say(t,who,alert){
+  const g=el('bubble');
+  if(!t){lastSay=null;g.setAttribute('class','say gone');return}
+  who=who||'ant';lastSay=[t,who,alert];
+  const id=WHO[who],tx=el('bubbleT');tx.textContent=t;
+  const [px,py]=A[id]||[600,200],o=ANCH[who],ax=px+o[0]*(turned(id)?-1:1),ay=py+o[1];
+  const w=Math.ceil(tx.getComputedTextLength())+44,h=52,r=18;
+  let x=ax>640?ax+34-w:ax-34;x=Math.max(8,Math.min(1192-w,x));
+  let y=ay-18-h;if(x<90||x+w>800)y=Math.max(y,70);y=Math.max(y,4);
+  const bx=x+w,by=y+h,tc=Math.max(x+r+12,Math.min(bx-r-12,ax)),ty=Math.max(ay,by+12);
+  el('bubbleBg').setAttribute('d',`M${x+r} ${y}H${bx-r}A${r} ${r} 0 0 1 ${bx} ${y+r}V${by-r}A${r} ${r} 0 0 1 ${bx-r} ${by}H${tc+11}L${ax} ${ty}L${tc-11} ${by}H${x+r}A${r} ${r} 0 0 1 ${x} ${by-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`);
+  tx.setAttribute('x',x+w/2);tx.setAttribute('y',y+36);
   g.setAttribute('class','say'+(alert?' alert':''));void g.getBoundingClientRect();g.classList.add('popin');
 }
-function antTo(n,instant){
-  const a=$('#tAnt'),[x,y]=antXY(n);antAt=n;
-  if(instant){a.style.transition='none';a.style.transform=`translate(${x}px,${y}px)`;void a.getBoundingClientRect();a.style.transition=''}
-  else{a.style.transform=`translate(${x}px,${y}px)`;sfx('hop')}
-  antCls(n===0?'wait':n>N?'home':instant?'':'hop');
-  $('#friends').classList.toggle('on',n>N);
-}
-function moveAnt(n,animate,line){
-  if(!TL)return;
-  antT.forEach(clearTimeout);antT=[];
-  $$('#tSlots .slot').forEach(s=>s.classList.toggle('on',+s.dataset.n<=n));
-  $('#leafN').textContent=n;
-  const last=n>=N;
-  if(!animate||reduce){antTo(last?N+1:n,true);say(last?'Saya selamat! Terima kasih!':line||askLine(n));return}
-  say(line);
-  antT.push(setTimeout(()=>{antTo(n);say(line)},650));
-  if(last)antT.push(setTimeout(()=>{antTo(N+1);say('Saya selamat! Terima kasih!')},1300));
-}
 if(document.fonts)document.fonts.ready.then(()=>{if(lastSay&&!$('#quiz').hidden)say(...lastSay)});
-const askLine=n=>n===0?'Tolong! Saya terkandas!':n===N-1?'Daun terakhir! Boleh?':['Tolong saya lagi!','Satu daun lagi, ya!','Jom, teruskan!'][n%3];
+
+/* where everyone is in each state, so any state can be shown at once */
+function setScene(s){
+  const S={ant:[200,G],antL:0,antFx:'wait',carry:0,cry:0,fruits:0,nestUp:1,dove:null,doveL:0,doveFx:'',raft:null,hunter:null,ele:null,eleFx:'',kancil:null,kancilFx:'',friends:null,friendsFx:'',line:['Saya lapar. Jom cari makanan!']};
+  if(s>=1)Object.assign(S,{fruits:1,ant:[236,G],antFx:'',carry:1,line:['Rambutan! Sedapnya!']});
+  if(s>=2)S.line=['Saya mahu bawa pulang ke sarang!'];
+  if(s>=3)Object.assign(S,{carry:0,ant:SWIM,antFx:'swim',line:['Tolong! Saya tak pandai berenang!','ant',1]});
+  if(s>=4)S.line=['Tolong! Tolong!','ant',1];
+  if(s>=5)Object.assign(S,{dove:HOVER,doveL:1,doveFx:'flap',line:['Jangan takut, semut!','dove']});
+  if(s>=6)S.line=['Tunggu sekejap, ya!','dove'];
+  if(s>=7)Object.assign(S,{dove:BRANCH,doveL:0,doveFx:'',ant:[628,G],antFx:'',raft:[560,226],line:['Terima kasih, merpati!']});
+  if(s>=8)Object.assign(S,{raft:null,hunter:[800,G],line:['Hah! Ada burung merpati!','hunter']});
+  if(s>=9)Object.assign(S,{hunter:null,dove:null,ant:[744,G],line:['Merpati sudah selamat!']});
+  if(s>=10)Object.assign(S,{ant:[850,G],ele:[1010,G],nestUp:0,line:['Sarang saya!','ant',1]});
+  if(s>=11)Object.assign(S,{antFx:'sad',cry:1,line:['Huhu... sarang saya musnah.']});
+  if(s>=12)Object.assign(S,{ele:null,line:['Siapa boleh tolong saya?']});
+  if(s>=13)Object.assign(S,{antFx:'',cry:0,antL:1,ant:[820,G],kancil:[730,G],line:['Bersatu kita teguh!','kancil']});
+  if(s>=14)Object.assign(S,{antL:0,ele:[1040,G],line:['Saya paling besar dan kuat!','ele']});
+  if(s>=15)Object.assign(S,{friends:EAR,ant:[870,G],antFx:'cheer',line:['Aduh! Maafkan saya!','ele',1]});
+  if(s>=16)Object.assign(S,{friends:FLOOR,antFx:'',ele:[1150,G],ant:[860,G],line:['Maafkan saya, semut-semut.','ele']});
+  if(s>=17)Object.assign(S,{nestUp:1,antFx:'cheer',friendsFx:'cheer',line:['Yeay! Sarang kita sudah siap!']});
+  if(s>=18)Object.assign(S,{antFx:'',friendsFx:'',dove:PERCH,kancil:[760,G],line:['Sekarang kita semua berkawan!']});
+  if(s>=19)Object.assign(S,{antFx:'cheer',friendsFx:'cheer',kancilFx:'cheer',eleFx:'nod',doveFx:'flap',line:['Jangan pandang rendah orang lain!','kancil']});
+  const actor=(id,p,c)=>{V(id,!!p);if(p)P(id,p[0],p[1]);F(id,p&&c||'')};
+  P('sAnt',S.ant[0],S.ant[1]);face('sAnt',S.antL);F('sAnt',S.antFx);el('sAnt').classList.toggle('crying',!!S.cry);
+  el('carry').setAttribute('class',S.carry?'':'gone');
+  V('fruits',S.fruits);el('fruits').classList.remove('sprout');
+  actor('sDove',S.dove,S.doveFx);face('sDove',S.doveL);
+  V('raft',!!S.raft);if(S.raft)P('raft',S.raft[0],S.raft[1]);
+  actor('sHunter',S.hunter);V('nock',1);V('arrow',0);V('floatR',0);
+  actor('sEle',S.ele,S.eleFx);face('sEle',0);
+  actor('sKancil',S.kancil,S.kancilFx);
+  EAR.forEach((_,k)=>actor('f'+k,S.friends&&S.friends[k],S.friendsFx));
+  nest(S.nestUp);el('splash').classList.remove('go');el('stage').classList.remove('quake');
+  say(...S.line);cur=s;
+}
+
+/* how the story moves from one state to the next */
+const PLAY={
+  1(){say();V('fruits',1);restart(el('fruits'),'sprout');F('sAnt','walk');P('sAnt',236,G,650,'linear');
+    at(650,()=>{F('sAnt','');el('carry').setAttribute('class','dropping')});
+    at(1250,()=>{F('sAnt','hop');sfx('hop');say('Rambutan! Sedapnya!')});
+    at(1400,()=>cur=1)},
+  2(){say('Saya mahu bawa pulang ke sarang!');cur=2},
+  3(){say();F('sAnt','walk');P('sAnt',258,G,350,'linear');
+    at(380,()=>{F('sAnt','hop');sfx('hop');P('sAnt',SWIM[0],SWIM[1],650,'cubic-bezier(.4,0,.7,1)')});
+    at(1000,()=>{splashAt(SWIM[0],226);sfx('splash');el('carry').setAttribute('class','gone');P('floatR',SWIM[0]+30,232);V('floatR',1);F('sAnt','swim')});
+    at(1060,()=>P('floatR',545,236,2600,'linear'));
+    at(1400,()=>say('Tolong! Saya tak pandai berenang!','ant',1));
+    at(3600,()=>{V('floatR',0);cur=3})},
+  4(){say('Tolong! Tolong!','ant',1);cur=4},
+  5(){say();face('sDove',1);P('sDove',1260,-30);V('sDove',1);F('sDove','flap');
+    at(40,()=>P('sDove',HOVER[0],HOVER[1],1900,'cubic-bezier(.25,.1,.3,1)'));
+    at(2000,()=>say('Jangan takut, semut!','dove'));
+    at(2100,()=>cur=5)},
+  6(){say('Tunggu sekejap, ya!','dove');cur=6},
+  7(){say();P('raft',HOVER[0]-10,HOVER[1]-20);V('raft',1);
+    at(40,()=>P('raft',410,226,700,'cubic-bezier(.55,0,.9,.6)'));
+    at(760,()=>{splashAt(410,226);sfx('splash')});
+    at(900,()=>{F('sAnt','hop');sfx('hop');P('sAnt',410,222,450)});
+    at(1400,()=>{F('sAnt','');P('raft',560,226,1700,'ease-in-out');P('sAnt',560,222,1700,'ease-in-out');P('sDove',BRANCH[0],BRANCH[1],1500)});
+    at(2950,()=>{F('sDove','');face('sDove',0)});
+    at(3150,()=>{F('sAnt','hop');sfx('hop');P('sAnt',628,G,500)});
+    at(3700,()=>{F('sAnt','');say('Terima kasih, merpati!')});
+    at(3800,()=>cur=7)},
+  8(){say();at(200,()=>V('raft',0));
+    V('nock',1);P('sHunter',1340,G);V('sHunter',1);F('sHunter','walk');
+    at(40,()=>P('sHunter',800,G,2000,'linear'));
+    at(2050,()=>{F('sHunter','');say('Hah! Ada burung merpati!','hunter')});
+    at(2150,()=>cur=8)},
+  9(){say();F('sAnt','walk');P('sAnt',744,G,800,'linear');
+    at(820,()=>{F('sAnt','worry');F('sHunter','hop');sfx('no');say('Aduh! Sakitnya!','hunter',1);V('nock',0);P('arrow',766,162,0,'',8);V('arrow',1)});
+    at(860,()=>P('arrow',560,-70,750,'ease-out',45));
+    at(1100,()=>{face('sDove',1);F('sDove','flap');P('sDove',-150,-50,1600,'ease-in')});
+    at(1650,()=>V('arrow',0));
+    at(2000,()=>{say();F('sAnt','');F('sHunter','walk');P('sHunter',1340,G,1500,'ease-in')});
+    at(2600,()=>say('Merpati sudah selamat!'));
+    at(3500,()=>{V('sHunter',0);V('sDove',0);cur=9})},
+  10(){say();F('sAnt','walk');P('sAnt',850,G,1000,'linear');
+    at(1000,()=>F('sAnt',''));
+    P('sEle',1370,G);V('sEle',1);face('sEle',0);
+    at(700,()=>{F('sEle','walk');P('sEle',1010,G,2100,'linear')});
+    at(2850,()=>F('sEle','stomp'));
+    at(3300,()=>{quake();sfx('thump');nest(false)});
+    at(3600,()=>{F('sEle','');F('sAnt','worry');say('Sarang saya!','ant',1)});
+    at(3700,()=>cur=10)},
+  11(){say();F('sAnt','sad');el('sAnt').classList.add('crying');
+    at(500,()=>say('Huhu... sarang saya musnah.'));
+    at(600,()=>cur=11)},
+  12(){say();face('sEle',1);F('sEle','walk');P('sEle',1370,G,2200,'linear');
+    at(2250,()=>{V('sEle',0);F('sEle','');face('sEle',0);say('Siapa boleh tolong saya?')});
+    at(2350,()=>cur=12)},
+  13(){say();el('sAnt').classList.remove('crying');F('sAnt','');
+    P('sKancil',640,G);V('sKancil',1);F('sKancil','walk');
+    at(40,()=>P('sKancil',730,G,900,'linear'));
+    at(350,()=>{face('sAnt',1);F('sAnt','walk');P('sAnt',820,G,800,'linear')});
+    at(1000,()=>F('sKancil',''));
+    at(1200,()=>F('sAnt',''));
+    at(1400,()=>say('Bersatu kita teguh!','kancil'));
+    at(1500,()=>cur=13)},
+  14(){say();face('sAnt',0);P('sEle',1370,G);V('sEle',1);face('sEle',0);
+    at(40,()=>{F('sEle','walk');P('sEle',1040,G,2000,'linear')});
+    at(2100,()=>{F('sEle','');say('Saya paling besar dan kuat!','ele')});
+    at(2200,()=>cur=14)},
+  15(){say();
+    EAR.forEach((p,k)=>{const id='f'+k,d=k*200;P(id,640,G);V(id,1);F(id,'walk');
+      at(40+d,()=>P(id,950+k*12,G,1200,'linear'));
+      at(1280+d,()=>{F(id,'hop');P(id,p[0],p[1],500)});
+      at(1800+d,()=>F(id,''))});
+    at(300,()=>{F('sAnt','walk');P('sAnt',870,G,700,'linear')});
+    at(1000,()=>F('sAnt','cheer'));
+    at(2300,()=>{F('sEle','ouch');sfx('no')});
+    at(2500,()=>say('Aduh! Maafkan saya!','ele',1));
+    at(2700,()=>cur=15)},
+  16(){say();F('sEle','');F('sAnt','');
+    FLOOR.forEach((p,k)=>at(k*120,()=>{F('f'+k,'hop');P('f'+k,p[0],p[1],550)}));
+    at(1100,()=>{FLOOR.forEach((_,k)=>F('f'+k,''));F('sEle','walk');P('sEle',1150,G,1000,'ease-in-out')});
+    at(1200,()=>{F('sAnt','walk');P('sAnt',860,G,600,'linear')});
+    at(1800,()=>F('sAnt',''));
+    at(2150,()=>{F('sEle','');say('Maafkan saya, semut-semut.','ele')});
+    at(2250,()=>cur=16)},
+  17(){say();F('sEle','nod');
+    at(500,()=>{nest(true,true);sfx('ok')});
+    at(900,()=>{F('sAnt','cheer');FLOOR.forEach((_,k)=>at(k*90,()=>F('f'+k,'cheer')))});
+    at(1300,()=>say('Yeay! Sarang kita sudah siap!'));
+    at(1400,()=>cur=17)},
+  18(){say();F('sAnt','');FLOOR.forEach((_,k)=>F('f'+k,''));F('sEle','');
+    face('sDove',0);P('sDove',-150,-40);V('sDove',1);F('sDove','flap');
+    at(40,()=>P('sDove',PERCH[0],PERCH[1],2300,'cubic-bezier(.25,.1,.3,1)'));
+    at(300,()=>{F('sKancil','walk');P('sKancil',760,G,700,'linear')});
+    at(1000,()=>F('sKancil',''));
+    at(2400,()=>{F('sDove','');say('Sekarang kita semua berkawan!')});
+    at(2500,()=>cur=18)},
+  19(){say();F('sAnt','cheer');FLOOR.forEach((_,k)=>at(k*80,()=>F('f'+k,'cheer')));F('sKancil','cheer');F('sEle','nod');F('sDove','flap');
+    at(600,()=>say('Jangan pandang rendah orang lain!','kancil'));
+    at(700,()=>cur=19)}
+};
+function goScene(s){
+  T.forEach(clearTimeout);T=[];
+  if(reduce||!PLAY[s]){setScene(s);return}
+  if(cur!==s-1)setScene(s-1);
+  PLAY[s]();
+}
 function worry(){
-  antCls('worry');sfx('splash');
-  const sp=$('#splash'),[x,y]=antXY(antAt);sp.style.transform=`translate(${x}px,${y+4}px)`;sp.classList.remove('go');void sp.getBoundingClientRect();sp.classList.add('go');
-  say(tries>1?'Aduh! Cepat, tolong saya!':'Alamak! Cuba lagi!',true);
-  antT.push(setTimeout(()=>{if(antAt===0)antCls('wait')},480));
+  const h=el('sAnt').querySelector('.fx'),prev=h.getAttribute('class').replace(/\b(fx|worry)\b/g,'').trim();
+  F('sAnt','worry');
+  if(prev==='swim'){splashAt(A.sAnt[0],226);sfx('splash')}
+  say(tries>1?'Hmm... fikir lagi!':'Alamak! Cuba lagi!','ant',1);
+  T.push(setTimeout(()=>F('sAnt',prev),460));
 }
 
 function startQuiz(){i=0;res=[];stars=0;$('#starN').textContent='0';show('quiz');render()}
@@ -601,7 +755,7 @@ function render(){
     const tag=q.t==='order'?'<span class="badge" aria-hidden="true"></span>':`<span class="key" aria-hidden="true">${n+1}</span>`;
     return `<button class="opt" data-k="${k}">${tag}${art}<span class="lbl">${x[0]}</span><span class="mark" aria-hidden="true"></span></button>`;
   }).join('');
-  idle();moveAnt(i);
+  idle();goScene(2*i);
 }
 
 function idle(){
@@ -618,12 +772,12 @@ function feedback(kind){
     const ic='<svg class="fbic" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-sedih"/></svg>';
     f.innerHTML=q.t==='order'
       ?`${ic}<div class="fbt"><h3>Belum tepat. Cuba lagi!</h3><p>Kad berwarna jingga belum di tempat yang betul. Susun semula, ya.</p></div><div class="fbrow">${orderBtns()}</div>`
-      :`${ic}<div class="fbt"><h3>Belum tepat. Cuba lagi!</h3><p>Semut masih terkandas. Fikir semula tentang cerita tadi, kemudian pilih jawapan yang lain.</p></div>`;
+      :`${ic}<div class="fbt"><h3>Belum tepat. Cuba lagi!</h3><p>Fikir semula tentang cerita tadi, kemudian pilih jawapan yang lain.</p></div>`;
     return;
   }
   f.className='fb good';
-  const h=kind==='first'?(last?'Hebat! Jambatan siap, semut selamat!':PRAISE[i%PRAISE.length]):kind==='retry'?'Betul! Kamu berjaya selepas mencuba lagi.':'Tidak mengapa. Inilah jawapan yang betul.';
-  f.innerHTML=`<svg class="fbic" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-daun"/></svg><div class="fbt"><h3>${h}</h3><p>${q.ex}</p></div><div class="fbrow"><button class="btn" id="nextBtn">${last?'Lihat bintang kita':'Soalan seterusnya'}</button></div>`;
+  const h=kind==='first'?(last?'Hebat! Cerita tamat, semua berkawan!':PRAISE[i%PRAISE.length]):kind==='retry'?'Betul! Kamu berjaya selepas mencuba lagi.':'Tidak mengapa. Inilah jawapan yang betul.';
+  f.innerHTML=`<svg class="fbic" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-gembira"/></svg><div class="fbt"><h3>${h}</h3><p>${q.ex}</p></div><div class="fbrow"><button class="btn" id="nextBtn">${last?'Lihat bintang kita':'Soalan seterusnya'}</button></div>`;
   $('#nextBtn').focus({preventScroll:true});
 }
 
@@ -643,7 +797,7 @@ function finish(r,from){
   $$('#opts .opt').forEach(x=>{x.disabled=true;if(!x.matches('.ok,.no'))x.classList.add('dim')});
   if(r==='first'){stars++;flyStar(from||$('#opts'))}
   if(r!=='shown')sfx('ok');
-  moveAnt(i+1,true,r==='shown'?'Fuh! Terima kasih!':CHEER[i%CHEER.length]);feedback(r);
+  goScene(2*i+1);feedback(r);
 }
 
 /* sequencing question */
@@ -704,6 +858,7 @@ function sfx(kind){
     ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
     const t0=ac.currentTime;
     if(kind==='hop'){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(360,t0);o.frequency.exponentialRampToValueAtTime(880,t0+.14);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.22,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+.2);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+.22);return}
+    if(kind==='thump'){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(120,t0);o.frequency.exponentialRampToValueAtTime(36,t0+.32);g.gain.setValueAtTime(.6,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.4);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+.42);return}
     if(kind==='splash'){const len=.5,b=ac.createBuffer(1,ac.sampleRate*len|0,ac.sampleRate),d=b.getChannelData(0);for(let n=0;n<d.length;n++)d[n]=(Math.random()*2-1)*Math.pow(1-n/d.length,2.4);const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=b;f.type='lowpass';f.frequency.value=1300;g.gain.value=.4;src.connect(f);f.connect(g);g.connect(ac.destination);src.start(t0);return}
     const seq={ok:[[660,0],[880,.12]],no:[[330,0],[247,.16]],win:[[523,0],[659,.14],[784,.28],[1047,.42]]}[kind];
     seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.type=kind==='no'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.4)});
