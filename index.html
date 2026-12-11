@@ -66,6 +66,46 @@ body.in-quiz .pill{border-color:#fff;box-shadow:0 4px 0 rgba(12,70,110,.28)}
 .tear{opacity:0}
 .crying .tear{animation:tear 1.1s ease-in infinite}
 .quake{animation:quake .45s}
+/* moving parts: legs walk, wings flap, ears and trunk sway, eyes blink */
+#stage .lgA,#stage .lgB{transform-box:view-box}
+#stage .walk .lgA,#stage .swim .lgA{animation:leg .32s ease-in-out infinite alternate}
+#stage .walk .lgB,#stage .swim .lgB{animation:leg .32s ease-in-out -.32s infinite alternate}
+#stage .swim .lgA{animation-duration:.2s}#stage .swim .lgB{animation-duration:.2s;animation-delay:-.2s}
+#sEle .walk{animation-duration:.62s}
+#sEle .walk .lgA{animation:leg2 .62s ease-in-out infinite alternate}#sEle .walk .lgB{animation:leg2 .62s ease-in-out -.62s infinite alternate}
+#stage .atn{animation:atn 2.6s ease-in-out infinite}
+#stage .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.2s infinite}
+#stage .flap .wing{animation:wing .45s ease-in-out infinite}
+#stage .flap .wing2{opacity:1;animation:wing2 .45s ease-in-out infinite}
+#stage .trunk{animation:sway 3.2s ease-in-out infinite}
+#stage .stomp .trunk{animation:trumpet .55s ease-in}
+#stage .ouch .trunk{animation:trumpet .4s ease-in-out 4}
+#sEle .ear{animation:ear 2.8s ease-in-out infinite}
+#sEle .walk .ear{animation-duration:1.2s}
+#sKancil .ear{animation:twitch 3.4s infinite}
+#stage .tail{animation:wag 1.6s ease-in-out infinite}
+#stage .ouch .eyes{opacity:0}#stage .ouch .eo{opacity:1}
+/* faces follow what is happening: scared in the river, angry at the hunter, sad over the nest, happy at the end */
+#stage :is(.swim,.worry,.scared,.sad,.angry,.cheer,.happy) .m-smile{opacity:0}
+#stage :is(.swim,.worry,.scared) :is(.m-o,.br-worry),#stage .sad :is(.br-worry,.m-frown),#stage .angry :is(.br-angry,.m-frown),#stage :is(.cheer,.happy) .m-open{opacity:1}
+#sHunter .hop .m-smile{opacity:0}#sHunter .hop .m-o{opacity:1}
+/* the sky follows the story: grey when there is danger, rain when the nest is gone, a rainbow and sunset at the end */
+#grey{opacity:0;transform:translateY(-100px);transition:opacity 1.4s,transform 1.8s cubic-bezier(.3,.7,.4,1)}
+#glow,#rainbow,#rain,#dim,#warm,#clouds{transition:opacity 1.6s}
+#glow,#rainbow,#rain,#dim,#warm{opacity:0;pointer-events:none}
+#sun{transition:transform 3.2s ease-in-out}
+#sun circle:last-child{transition:fill 3s}
+#band:is([data-sky=tense],[data-sky=storm],[data-sky=rain]) #grey{opacity:1;transform:none}
+#band[data-sky=tense] #dim{opacity:.12}
+#band:is([data-sky=storm],[data-sky=rain]) #dim{opacity:.28}
+#band:is([data-sky=storm],[data-sky=rain]) #clouds{opacity:0}
+#band[data-sky=rain] #rain{opacity:1}
+#band[data-sky=rain] #drops{animation:rain .5s linear infinite}
+#band:is([data-sky=rainbow],[data-sky=sunset]) #rainbow{opacity:.85}
+#band[data-sky=sunset] #glow{opacity:1}
+#band[data-sky=sunset] #warm{opacity:.1}
+#band[data-sky=sunset] #sun{transform:translateY(96px)}
+#band[data-sky=sunset] #sun circle:last-child{fill:#ffa94d}
 .say text{fill:var(--jungle)}
 .say.alert text{fill:var(--red-d)}
 .say.popin{animation:popup .4s cubic-bezier(.3,1.6,.5,1)}
@@ -182,6 +222,18 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
 @keyframes nod{50%{transform:translateY(-5px) rotate(-4deg)}}
 @keyframes dropin{0%{transform:translateY(-160px)}60%{transform:translateY(0)}78%{transform:translateY(-16px)}100%{transform:translateY(0)}}
 @keyframes tear{from{transform:translate(0,0);opacity:1}to{transform:translate(3px,26px);opacity:0}}
+@keyframes leg{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+@keyframes leg2{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+@keyframes atn{50%{transform:rotate(9deg)}}
+@keyframes blink{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes wing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(52deg)}}
+@keyframes wing2{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(74deg)}}
+@keyframes sway{50%{transform:rotate(-9deg)}}
+@keyframes trumpet{45%,70%{transform:rotate(-80deg)}}
+@keyframes ear{50%{transform:scaleX(.78)}}
+@keyframes twitch{0%,84%,100%{transform:none}89%{transform:rotate(-16deg)}94%{transform:rotate(7deg)}}
+@keyframes wag{50%{transform:rotate(16deg)}}
+@keyframes rain{to{transform:translate(-90px,270px)}}
 @keyframes quake{20%{transform:translate(-7px,3px)}50%{transform:translate(6px,-3px)}80%{transform:translate(-3px,2px)}}
 .bubble{animation:bubble 2.4s ease-in-out infinite}
 @keyframes fall{to{transform:translateY(calc(100svh + 60px)) rotate(var(--r));opacity:.3}}
@@ -220,6 +272,7 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
 <svg class="sprite" aria-hidden="true" focusable="false">
 <defs>
   <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86d3eb"/><stop offset="1" stop-color="#dcf3f6"/></linearGradient>
+  <linearGradient id="gGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c" stop-opacity=".8"/><stop offset=".55" stop-color="#ffb46b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity=".25"/></linearGradient>
   <radialGradient id="gSun"><stop offset="0" stop-color="#fff7cf"/><stop offset=".4" stop-color="#ffdb66" stop-opacity=".85"/><stop offset="1" stop-color="#ffdb66" stop-opacity="0"/></radialGradient>
   <linearGradient id="gRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c4e8"/><stop offset="1" stop-color="#2b8cc2"/></linearGradient>
   <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9c5e"/><stop offset="1" stop-color="#257a47"/></linearGradient>
@@ -233,18 +286,23 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
   <symbol id="i-semut" viewBox="0 0 120 120">
     <ellipse cx="60" cy="106" rx="42" ry="5" fill="#000" opacity=".12"/>
     <g stroke="#3b1c10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M50 76l-12 20-7 1"/><path d="M60 78l-2 22-7 1"/><path d="M68 76l12 20 7 1"/>
-      <path d="M82 42q-6-16-18-22"/><path d="M92 42q6-16 18-20"/>
+      <path class="lgA" style="transform-origin:50px 76px" d="M50 76l-12 20-7 1"/><path class="lgB" style="transform-origin:60px 78px" d="M60 78l-2 22-7 1"/><path class="lgA" style="transform-origin:68px 76px" d="M68 76l12 20 7 1"/>
     </g>
-    <circle cx="64" cy="20" r="4" fill="#3b1c10"/><circle cx="110" cy="22" r="4" fill="#3b1c10"/>
+    <g class="atn" style="transform-origin:82px 42px"><path d="M82 42q-6-16-18-22" stroke="#3b1c10" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="64" cy="20" r="4" fill="#3b1c10"/></g>
+    <g class="atn" style="transform-origin:92px 42px;animation-delay:-1.3s"><path d="M92 42q6-16 18-20" stroke="#3b1c10" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="110" cy="22" r="4" fill="#3b1c10"/></g>
     <ellipse cx="30" cy="70" rx="24" ry="18" fill="url(#gAnt)"/><ellipse cx="22" cy="62" rx="9" ry="4.5" fill="#fff" opacity=".3" transform="rotate(-20 22 62)"/>
     <ellipse cx="59" cy="69" rx="12" ry="10" fill="url(#gAnt)"/>
     <circle cx="89" cy="58" r="21" fill="url(#gAnt)"/><ellipse cx="81" cy="45" rx="8" ry="4.5" fill="#fff" opacity=".32" transform="rotate(-25 81 45)"/>
-    <circle cx="85" cy="55" r="6.6" fill="#fff"/><circle cx="99" cy="54" r="6.6" fill="#fff"/>
+    <g class="eyes"><circle cx="85" cy="55" r="6.6" fill="#fff"/><circle cx="99" cy="54" r="6.6" fill="#fff"/>
     <circle cx="86.6" cy="55.6" r="3.9" fill="#1d1d1d"/><circle cx="100.6" cy="54.6" r="3.9" fill="#1d1d1d"/>
-    <circle cx="87.7" cy="54.1" r="1.3" fill="#fff"/><circle cx="101.7" cy="53.1" r="1.3" fill="#fff"/>
+    <circle cx="87.7" cy="54.1" r="1.3" fill="#fff"/><circle cx="101.7" cy="53.1" r="1.3" fill="#fff"/></g>
     <circle cx="80" cy="65" r="3.6" fill="#ff8f8f" opacity=".75"/><circle cx="103" cy="64" r="3.2" fill="#ff8f8f" opacity=".75"/>
-    <path d="M89 67q4 4 8 0" stroke="#3b1c10" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path class="m-smile" d="M89 67q4 4 8 0" stroke="#3b1c10" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <g class="m-open" opacity="0"><path d="M85.5 64.5Q93 76 100.5 64.5Z" fill="#5a1f12"/><path d="M89 68.6q4-2.6 8 0q-4 2.4-8 0z" fill="#ff8f8f"/></g>
+    <ellipse class="m-o" opacity="0" cx="93" cy="68.5" rx="3.6" ry="4.6" fill="#3b1c10"/>
+    <path class="m-frown" opacity="0" d="M88 70.5q5-5 10 0" stroke="#3b1c10" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path class="br-worry" opacity="0" d="M79 46.5L89.5 41.5M94.5 41L105.5 45" stroke="#3b1c10" stroke-width="3" stroke-linecap="round"/>
+    <path class="br-angry" opacity="0" d="M78 41.5L89.5 46.5M94.5 46L106 40.5" stroke="#3b1c10" stroke-width="3.4" stroke-linecap="round"/>
   </symbol>
   <symbol id="i-semuts" viewBox="0 0 120 120">
     <use href="#i-semut" x="28" y="4" width="56" height="56"/>
@@ -255,51 +313,54 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
     <ellipse cx="58" cy="106" rx="38" ry="5" fill="#000" opacity=".12"/>
     <g stroke="#e46f84" stroke-width="4" stroke-linecap="round" fill="none"><path d="M50 88l-3 14m0 0l-5 2m5-2l4 3"/><path d="M64 88l2 14m0 0l-5 2m5-2l5 2"/></g>
     <path d="M14 66L40 58l2 24z" fill="url(#gWing)"/>
+    <path class="wing2" opacity="0" style="transform-origin:70px 62px" d="M36 62q20-16 38-2-12 16-38 8z" fill="#b4c3d6"/>
     <ellipse cx="58" cy="72" rx="32" ry="22" fill="url(#gDove)"/><ellipse cx="62" cy="80" rx="22" ry="10" fill="#fff" opacity=".7"/>
+    <g class="wing" style="transform-origin:68px 66px"><path d="M34 64q22-18 44 2-14 20-44 6z" fill="url(#gWing)"/>
+    <path d="M44 66q14-6 26 2" stroke="#b3c1d2" stroke-width="3" fill="none" stroke-linecap="round"/></g>
     <circle cx="84" cy="46" r="17" fill="url(#gDove)"/>
     <path d="M70 58q10 6 22-2" stroke="#8fd3c1" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
-    <path d="M34 64q22-18 44 2-14 20-44 6z" fill="url(#gWing)"/>
-    <path d="M44 66q14-6 26 2" stroke="#b3c1d2" stroke-width="3" fill="none" stroke-linecap="round"/>
     <path d="M99 44l13 4-13 5z" fill="#f2a33a"/>
-    <circle cx="89" cy="42" r="4" fill="#1d1d1d"/><circle cx="90.3" cy="40.7" r="1.3" fill="#fff"/>
+    <g class="eyes"><circle cx="89" cy="42" r="4" fill="#1d1d1d"/><circle cx="90.3" cy="40.7" r="1.3" fill="#fff"/></g>
     <circle cx="86" cy="52" r="3.5" fill="#ff9aa8" opacity=".6"/>
   </symbol>
   <symbol id="i-gajah" viewBox="0 0 120 120">
     <ellipse cx="60" cy="108" rx="46" ry="5" fill="#000" opacity=".14"/>
-    <path d="M22 60q-10 6-8 18" stroke="#7d8ca3" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <rect x="30" y="76" width="15" height="28" rx="6" fill="#6f7f97"/><rect x="66" y="76" width="15" height="28" rx="6" fill="#6f7f97"/>
+    <path class="tail" style="transform-origin:22px 60px" d="M22 60q-10 6-8 18" stroke="#7d8ca3" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect class="lgA" style="transform-origin:37.5px 78px" x="30" y="76" width="15" height="28" rx="6" fill="#6f7f97"/><rect class="lgB" style="transform-origin:73.5px 78px" x="66" y="76" width="15" height="28" rx="6" fill="#6f7f97"/>
     <ellipse cx="54" cy="64" rx="34" ry="26" fill="url(#gEle)"/><ellipse cx="44" cy="50" rx="14" ry="6" fill="#fff" opacity=".25"/>
-    <rect x="40" y="80" width="15" height="26" rx="6" fill="#8191a9"/><rect x="74" y="80" width="15" height="26" rx="6" fill="#8191a9"/>
-    <g fill="#eef1f5"><ellipse cx="44" cy="104" rx="3" ry="1.6"/><ellipse cx="51" cy="104" rx="3" ry="1.6"/><ellipse cx="78" cy="104" rx="3" ry="1.6"/><ellipse cx="85" cy="104" rx="3" ry="1.6"/></g>
-    <path d="M100 58q12 12 6 30-2 8 6 8" stroke="#95a4bb" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <g class="lgB" style="transform-origin:47.5px 82px"><rect x="40" y="80" width="15" height="26" rx="6" fill="#8191a9"/><g fill="#eef1f5"><ellipse cx="44" cy="104" rx="3" ry="1.6"/><ellipse cx="51" cy="104" rx="3" ry="1.6"/></g></g>
+    <g class="lgA" style="transform-origin:81.5px 82px"><rect x="74" y="80" width="15" height="26" rx="6" fill="#8191a9"/><g fill="#eef1f5"><ellipse cx="78" cy="104" rx="3" ry="1.6"/><ellipse cx="85" cy="104" rx="3" ry="1.6"/></g></g>
+    <path class="trunk" style="transform-origin:100px 58px" d="M100 58q12 12 6 30-2 8 6 8" stroke="#95a4bb" stroke-width="11" fill="none" stroke-linecap="round"/>
     <circle cx="88" cy="48" r="22" fill="url(#gEle)"/>
-    <ellipse cx="76" cy="50" rx="14" ry="19" fill="#7d8ca3"/><ellipse cx="77" cy="51" rx="8" ry="12" fill="#e8aab6"/>
+    <g class="ear" style="transform-origin:88px 48px"><ellipse cx="76" cy="50" rx="14" ry="19" fill="#7d8ca3"/><ellipse cx="77" cy="51" rx="8" ry="12" fill="#e8aab6"/></g>
     <path d="M96 66q6 8 16 5" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <circle cx="96" cy="42" r="3.8" fill="#1d1d1d"/><circle cx="97.3" cy="40.7" r="1.3" fill="#fff"/>
+    <g class="eyes"><circle cx="96" cy="42" r="3.8" fill="#1d1d1d"/><circle cx="97.3" cy="40.7" r="1.3" fill="#fff"/></g>
+    <path class="eo" opacity="0" d="M92 38.5l6 3.5-6 3.5" stroke="#1d1d1d" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="98" cy="54" r="4" fill="#ff9aa8" opacity=".5"/>
   </symbol>
   <symbol id="i-kancil" viewBox="0 0 120 120">
     <ellipse cx="60" cy="106" rx="38" ry="5" fill="#000" opacity=".12"/>
-    <g fill="#8a5a2b"><rect x="36" y="72" width="5" height="32" rx="2"/><rect x="46" y="74" width="5" height="30" rx="2"/><rect x="68" y="74" width="5" height="30" rx="2"/><rect x="77" y="72" width="5" height="32" rx="2"/></g>
-    <circle cx="30" cy="60" r="5" fill="#fff"/>
+    <g fill="#8a5a2b"><rect class="lgA" style="transform-origin:38.5px 74px" x="36" y="72" width="5" height="32" rx="2"/><rect class="lgB" style="transform-origin:48.5px 76px" x="46" y="74" width="5" height="30" rx="2"/><rect class="lgA" style="transform-origin:70.5px 76px" x="68" y="74" width="5" height="30" rx="2"/><rect class="lgB" style="transform-origin:79.5px 74px" x="77" y="72" width="5" height="32" rx="2"/></g>
+    <circle class="tail" style="transform-origin:36px 62px" cx="30" cy="60" r="5" fill="#fff"/>
     <ellipse cx="57" cy="64" rx="27" ry="15" fill="url(#gKan)"/><ellipse cx="59" cy="72" rx="18" ry="6" fill="#f1dcc0"/>
     <path d="M72 60q6-14 12-20l9 6q-4 10-10 18z" fill="#b97a3e"/>
     <path d="M80 60l4-12M85 61l5-11" stroke="#f6e6cf" stroke-width="2.5" stroke-linecap="round"/>
-    <ellipse cx="80" cy="30" rx="5" ry="11" transform="rotate(-18 80 30)" fill="#a96d35"/>
-    <ellipse cx="80" cy="31" rx="2.5" ry="7" transform="rotate(-18 80 31)" fill="#e9a99a"/>
+    <g class="ear" style="transform-origin:83px 40px"><ellipse cx="80" cy="30" rx="5" ry="11" transform="rotate(-18 80 30)" fill="#a96d35"/>
+    <ellipse cx="80" cy="31" rx="2.5" ry="7" transform="rotate(-18 80 31)" fill="#e9a99a"/></g>
     <ellipse cx="88" cy="42" rx="13" ry="11" fill="url(#gKan)"/><ellipse cx="100" cy="46" rx="9" ry="6.5" fill="#c4864a"/>
     <circle cx="108" cy="45" r="2.8" fill="#2b1a10"/>
-    <circle cx="90" cy="40" r="3.6" fill="#1d1d1d"/><circle cx="91.2" cy="38.8" r="1.2" fill="#fff"/>
+    <g class="eyes"><circle cx="90" cy="40" r="3.6" fill="#1d1d1d"/><circle cx="91.2" cy="38.8" r="1.2" fill="#fff"/></g>
   </symbol>
   <symbol id="i-pemburu" viewBox="0 0 120 120">
     <ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".12"/>
-    <rect x="48" y="78" width="10" height="28" rx="4" fill="#4a3a2a"/><rect x="62" y="78" width="10" height="28" rx="4" fill="#4a3a2a"/>
+    <rect class="lgA" style="transform-origin:53px 80px" x="48" y="78" width="10" height="28" rx="4" fill="#4a3a2a"/><rect class="lgB" style="transform-origin:67px 80px" x="62" y="78" width="10" height="28" rx="4" fill="#4a3a2a"/>
     <rect x="42" y="46" width="36" height="40" rx="12" fill="#5d7340"/>
     <rect x="34" y="50" width="10" height="28" rx="5" fill="#5d7340"/><rect x="76" y="50" width="10" height="28" rx="5" fill="#5d7340"/>
     <circle cx="60" cy="32" r="15" fill="#e2a97a"/>
     <ellipse cx="60" cy="22" rx="24" ry="5" fill="#6b4a2b"/><path d="M47 22q2-14 13-14t13 14z" fill="#7d5733"/>
-    <circle cx="55" cy="33" r="2.2" fill="#1d1d1d"/><circle cx="65" cy="33" r="2.2" fill="#1d1d1d"/>
-    <path d="M54 40q6 3 12 0" stroke="#7a4a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <g class="eyes"><circle cx="55" cy="33" r="2.2" fill="#1d1d1d"/><circle cx="65" cy="33" r="2.2" fill="#1d1d1d"/></g>
+    <path class="m-smile" d="M54 40q6 3 12 0" stroke="#7a4a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse class="m-o" opacity="0" cx="60" cy="41.5" rx="3.6" ry="4.4" fill="#7a4a2a"/>
   </symbol>
   <symbol id="i-rambutan" viewBox="0 0 120 120">
     <ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".12"/>
@@ -441,8 +502,11 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
         <defs><clipPath id="cpRiver"><path d="M240 222H580V270H240z"/></clipPath></defs>
         <g id="stage">
         <rect x="-40" y="-20" width="1280" height="310" fill="url(#gSky)"/>
-        <circle cx="640" cy="46" r="80" fill="url(#gSun)"/><circle cx="640" cy="46" r="26" fill="#ffe17a"/>
-        <g fill="#fff" opacity=".9"><ellipse cx="360" cy="50" rx="46" ry="14"/><ellipse cx="388" cy="42" rx="28" ry="16"/><ellipse cx="880" cy="96" rx="44" ry="13"/><ellipse cx="904" cy="88" rx="26" ry="14"/></g>
+        <rect id="glow" x="-40" y="-20" width="1280" height="310" fill="url(#gGlow)"/>
+        <g id="rainbow" fill="none" stroke-width="10" stroke-linecap="round"><path d="M660 214A190 190 0 0 1 1040 214" stroke="#ff6b6b"/><path d="M670 214A180 180 0 0 1 1030 214" stroke="#ffa94d"/><path d="M680 214A170 170 0 0 1 1020 214" stroke="#ffe066"/><path d="M690 214A160 160 0 0 1 1010 214" stroke="#69db7c"/><path d="M700 214A150 150 0 0 1 1000 214" stroke="#4dabf7"/><path d="M710 214A140 140 0 0 1 990 214" stroke="#9775fa"/></g>
+        <g id="sun"><circle cx="640" cy="46" r="80" fill="url(#gSun)"/><circle cx="640" cy="46" r="26" fill="#ffe17a"/></g>
+        <g id="clouds" fill="#fff" opacity=".9"><ellipse cx="360" cy="50" rx="46" ry="14"/><ellipse cx="388" cy="42" rx="28" ry="16"/><ellipse cx="880" cy="96" rx="44" ry="13"/><ellipse cx="904" cy="88" rx="26" ry="14"/></g>
+        <g id="grey"><g fill="#97a3b9"><ellipse cx="300" cy="40" rx="96" ry="28"/><ellipse cx="352" cy="24" rx="58" ry="32"/><ellipse cx="246" cy="30" rx="46" ry="26"/><ellipse cx="640" cy="38" rx="118" ry="32"/><ellipse cx="596" cy="20" rx="62" ry="32"/><ellipse cx="690" cy="16" rx="70" ry="34"/><ellipse cx="962" cy="46" rx="100" ry="28"/><ellipse cx="1006" cy="28" rx="58" ry="30"/></g><g fill="#76829a"><ellipse cx="300" cy="58" rx="82" ry="13"/><ellipse cx="640" cy="60" rx="104" ry="14"/><ellipse cx="962" cy="64" rx="86" ry="12"/></g></g>
         <path d="M-40 200C140 150 330 182 520 164s440-44 720 0v60H-40z" fill="#a6dcb0"/>
         <g fill="#7cc690"><circle cx="470" cy="168" r="20"/><circle cx="500" cy="160" r="24"/><circle cx="780" cy="160" r="22"/><circle cx="812" cy="152" r="26"/><circle cx="1120" cy="166" r="22"/></g>
         <rect x="230" y="222" width="360" height="60" fill="url(#gRiver)"/>
@@ -456,22 +520,24 @@ kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border-radius:7px;backg
         <g id="fruits" class="gone"><use href="#i-rambutan" x="62" y="88" width="28" height="28" style="animation-delay:0s"/><use href="#i-rambutan" x="109" y="56" width="28" height="28" style="animation-delay:0.08s"/><use href="#i-rambutan" x="156" y="84" width="28" height="28" style="animation-delay:0.16s"/><use href="#i-rambutan" x="200" y="48" width="28" height="28" style="animation-delay:0.24s"/><use href="#i-rambutan" x="224" y="96" width="28" height="28" style="animation-delay:0.32s"/><use href="#i-rambutan" x="84" y="26" width="28" height="28" style="animation-delay:0.4s"/></g>
         <g id="nestUp"><use href="#i-sarang" x="935" y="109" width="130" height="130"/></g>
         <g id="nestFlat" class="gone"><path d="M934 226c4-12 18-18 36-17 12-9 32-10 46-2 18-4 38 2 46 19z" fill="#b98a55"/><path d="M956 214q20-8 40-6" stroke="#d6aa72" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#a77a48"><circle cx="924" cy="222" r="6"/><circle cx="1076" cy="221" r="7"/><circle cx="1090" cy="224" r="4"/></g><g fill="#5e3f22"><ellipse cx="990" cy="218" rx="7" ry="4"/><ellipse cx="1030" cy="214" rx="5" ry="3"/></g></g>
-        <g id="sEle" class="gone"><g class="flip"><g class="fx"><use href="#i-gajah" transform="scale(-1 1)" x="-120" y="-216" width="240" height="240"/></g></g></g>
-        <g id="sKancil" class="gone"><g class="fx"><use href="#i-kancil" x="-65" y="-115" width="130" height="130"/></g></g>
-        <g id="f0" class="gone"><g class="fx"><use href="#i-semut" x="-22" y="-39" width="44" height="44"/></g></g><g id="f1" class="gone"><g class="fx"><use href="#i-semut" x="-22" y="-39" width="44" height="44"/></g></g><g id="f2" class="gone"><g class="fx"><use href="#i-semut" x="-22" y="-39" width="44" height="44"/></g></g><g id="f3" class="gone"><g class="fx"><use href="#i-semut" x="-22" y="-39" width="44" height="44"/></g></g><g id="f4" class="gone"><g class="fx"><use href="#i-semut" x="-22" y="-39" width="44" height="44"/></g></g>
+        <g id="sEle" class="gone"><g class="flip"><g class="fx"><g data-rig="i-gajah" transform="scale(-1 1) translate(-120 -216) scale(2)"/></g></g></g>
+        <g id="sKancil" class="gone"><g class="fx"><g data-rig="i-kancil" transform="translate(-65 -115) scale(1.08333)"/></g></g>
+        <g id="f0" class="gone"><g class="fx"><g data-rig="i-semut" transform="translate(-22 -39) scale(.36667)"/></g></g><g id="f1" class="gone"><g class="fx"><g data-rig="i-semut" transform="translate(-22 -39) scale(.36667)"/></g></g><g id="f2" class="gone"><g class="fx"><g data-rig="i-semut" transform="translate(-22 -39) scale(.36667)"/></g></g><g id="f3" class="gone"><g class="fx"><g data-rig="i-semut" transform="translate(-22 -39) scale(.36667)"/></g></g><g id="f4" class="gone"><g class="fx"><g data-rig="i-semut" transform="translate(-22 -39) scale(.36667)"/></g></g>
         <g fill="#2f8a4e"><circle cx="618" cy="208" r="24"/><circle cx="648" cy="196" r="32"/><circle cx="680" cy="210" r="22"/></g><g fill="#43a862"><circle cx="640" cy="184" r="14"/><circle cx="612" cy="202" r="9"/></g>
-        <g id="sHunter" class="gone"><g class="fx"><use href="#i-pemburu" x="-60" y="-108" width="120" height="120"/><g transform="translate(-34 -62) rotate(8)"><path d="M0-32Q-22 0 0 32" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0-32V32" stroke="#efe9d8" stroke-width="1.8"/><g id="nock"><path d="M6 0H-46" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M-48 0l11-6v12z" fill="#5d6670"/><path d="M6 0l7-6M6 0l7 6" stroke="#d8343f" stroke-width="3" stroke-linecap="round"/></g></g></g></g>
+        <g id="sHunter" class="gone"><g class="fx"><g data-rig="i-pemburu" transform="translate(-60 -108)"/><g transform="translate(-34 -62) rotate(8)"><path d="M0-32Q-22 0 0 32" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0-32V32" stroke="#efe9d8" stroke-width="1.8"/><g id="nock"><path d="M6 0H-46" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M-48 0l11-6v12z" fill="#5d6670"/><path d="M6 0l7-6M6 0l7 6" stroke="#d8343f" stroke-width="3" stroke-linecap="round"/></g></g></g></g>
         <g id="raft" class="gone"><path d="M-48 0Q-14-16 48-3Q12 14-48 0z" fill="url(#gPad)"/><path d="M-40 0Q2-5 42-2M-48 0l-10 4" stroke="#2a7a3a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
         <g id="floatR" class="gone"><use href="#i-rambutan" x="-17" y="-26" width="34" height="34"/></g>
         <g id="sAnt"><g class="flip"><g class="fx">
-          <use href="#i-semut" x="-52" y="-91" width="104" height="104"/>
+          <g data-rig="i-semut" transform="translate(-52 -91) scale(.86667)"/>
           <g id="carry" class="gone"><g class="drop"><use href="#i-rambutan" x="33" y="-50" width="38" height="38"/></g></g>
           <path class="tear" d="M28-38q-5 8 0 11 5-3 0-11z" fill="#5cc0f0"/>
         </g></g></g>
         <path d="M252 228H568L550 270H282z" fill="#2b8cc2" opacity=".55"/><path d="M252 228H568" stroke="#d4f2fb" stroke-width="3" opacity=".7"/>
+        <g id="rain"><path id="drops" stroke="#e3efff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></g>
+        <rect id="dim" x="-40" y="-20" width="1280" height="310" fill="#1b2a4a"/><rect id="warm" x="-40" y="-20" width="1280" height="310" fill="#ff8a3c"/>
         <g id="splash"><circle r="8" style="--dx:-56px;--dy:-60px"/><circle r="6" style="--dx:-28px;--dy:-84px"/><circle r="7" style="--dx:30px;--dy:-80px"/><circle r="8" style="--dx:58px;--dy:-56px"/><circle r="5" style="--dx:4px;--dy:-96px"/></g>
         <g id="arrow" class="gone"><path d="M6 0H-46" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M-48 0l11-6v12z" fill="#5d6670"/><path d="M6 0l7-6M6 0l7 6" stroke="#d8343f" stroke-width="3" stroke-linecap="round"/></g>
-        <g id="sDove" class="gone"><g class="flip"><g class="fx"><use href="#i-merpati" x="-48" y="-88" width="100" height="100"/></g></g></g>
+        <g id="sDove" class="gone"><g class="flip"><g class="fx"><g data-rig="i-merpati" transform="translate(-48 -88) scale(.83333)"/></g></g></g>
         </g>
         <g id="bubble" class="say gone"><path id="bubbleBg" fill="#fff" stroke="#17573d" stroke-width="3.5" stroke-linejoin="round"/><text id="bubbleT" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="28"></text></g>
       </svg>
@@ -558,6 +624,16 @@ const EAR=[[994,96],[1016,82],[1032,106],[1000,126],[1024,132]],FLOOR=[[925,G],[
 const WHO={ant:'sAnt',dove:'sDove',hunter:'sHunter',ele:'sEle',kancil:'sKancil'};
 const ANCH={ant:[28,-80],dove:[52,-48],hunter:[0,-118],ele:[-96,-70],kancil:[36,-100]};
 const el=id=>document.getElementById(id),A={};
+/* each actor on the stage gets its own copy of its drawing, so its legs, wings, ears and face can move */
+document.querySelectorAll('#stage [data-rig]').forEach(g=>{
+  for(const n of el(g.dataset.rig).children)g.appendChild(n.cloneNode(true));
+  g.querySelectorAll('.eyes').forEach(e=>e.style.animationDelay=(-Math.random()*4).toFixed(2)+'s')});
+/* rain: every drop has a twin one screen higher, so the loop has no seam */
+{let r=7,d='';const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+ for(let k=0;k<80;k++){const x=rnd()*1340-40,y=rnd()*270-20;d+=`M${x|0} ${y|0}l-6 18M${(x+90)|0} ${(y-270)|0}l-6 18`}
+ el('drops').setAttribute('d',d)}
+const SKY=['day','day','day','day','day','day','day','day','tense','day','storm','rain','rain','tense','tense','day','day','rainbow','sunset','sunset'];
+function sky(m){el('band').dataset.sky=m}
 let cur=-1,T=[],lastSay=null;
 const at=(ms,f)=>T.push(setTimeout(f,ms));
 function P(id,x,y,ms,ease,rot){
@@ -567,7 +643,7 @@ function P(id,x,y,ms,ease,rot){
   if(!ms)void e.getBoundingClientRect();
 }
 function V(id,on){el(id).classList.toggle('gone',!on)}
-function F(id,c){const h=el(id).querySelector('.fx');h.setAttribute('class','fx');void h.getBoundingClientRect();if(c)h.classList.add(c)}
+function F(id,c){const h=el(id).querySelector('.fx');h.setAttribute('class','fx');void h.getBoundingClientRect();if(c)h.classList.add(...c.split(/\s+/).filter(Boolean))}
 function face(id,on){const f=el(id).querySelector('.flip');if(f)f.classList.toggle('turn',!!on)}
 const turned=id=>!!el(id).querySelector('.flip.turn');
 function restart(e,c){e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)}
@@ -593,24 +669,24 @@ if(document.fonts)document.fonts.ready.then(()=>{if(lastSay&&!$('#quiz').hidden)
 /* where everyone is in each state, so any state can be shown at once */
 function setScene(s){
   const S={ant:[200,G],antL:0,antFx:'wait',carry:0,cry:0,fruits:0,nestUp:1,dove:null,doveL:0,doveFx:'',raft:null,hunter:null,ele:null,eleFx:'',kancil:null,kancilFx:'',friends:null,friendsFx:'',line:['Saya lapar. Jom cari makanan!']};
-  if(s>=1)Object.assign(S,{fruits:1,ant:[236,G],antFx:'',carry:1,line:['Rambutan! Sedapnya!']});
+  if(s>=1)Object.assign(S,{fruits:1,ant:[236,G],antFx:'happy',carry:1,line:['Rambutan! Sedapnya!']});
   if(s>=2)S.line=['Saya mahu bawa pulang ke sarang!'];
   if(s>=3)Object.assign(S,{carry:0,ant:SWIM,antFx:'swim',line:['Tolong! Saya tak pandai berenang!','ant',1]});
   if(s>=4)S.line=['Tolong! Tolong!','ant',1];
   if(s>=5)Object.assign(S,{dove:HOVER,doveL:1,doveFx:'flap',line:['Jangan takut, semut!','dove']});
   if(s>=6)S.line=['Tunggu sekejap, ya!','dove'];
-  if(s>=7)Object.assign(S,{dove:BRANCH,doveL:0,doveFx:'',ant:[628,G],antFx:'',raft:[560,226],line:['Terima kasih, merpati!']});
-  if(s>=8)Object.assign(S,{raft:null,hunter:[800,G],line:['Hah! Ada burung merpati!','hunter']});
-  if(s>=9)Object.assign(S,{hunter:null,dove:null,ant:[744,G],line:['Merpati sudah selamat!']});
-  if(s>=10)Object.assign(S,{ant:[850,G],ele:[1010,G],nestUp:0,line:['Sarang saya!','ant',1]});
+  if(s>=7)Object.assign(S,{dove:BRANCH,doveL:0,doveFx:'',ant:[628,G],antFx:'happy',raft:[560,226],line:['Terima kasih, merpati!']});
+  if(s>=8)Object.assign(S,{raft:null,hunter:[800,G],antFx:'scared',line:['Hah! Ada burung merpati!','hunter']});
+  if(s>=9)Object.assign(S,{hunter:null,dove:null,ant:[744,G],antFx:'happy',line:['Merpati sudah selamat!']});
+  if(s>=10)Object.assign(S,{ant:[850,G],ele:[1010,G],nestUp:0,antFx:'scared',line:['Sarang saya!','ant',1]});
   if(s>=11)Object.assign(S,{antFx:'sad',cry:1,line:['Huhu... sarang saya musnah.']});
   if(s>=12)Object.assign(S,{ele:null,line:['Siapa boleh tolong saya?']});
   if(s>=13)Object.assign(S,{antFx:'',cry:0,antL:1,ant:[820,G],kancil:[730,G],line:['Bersatu kita teguh!','kancil']});
-  if(s>=14)Object.assign(S,{antL:0,ele:[1040,G],line:['Saya paling besar dan kuat!','ele']});
+  if(s>=14)Object.assign(S,{antL:0,ele:[1040,G],antFx:'angry',line:['Saya paling besar dan kuat!','ele']});
   if(s>=15)Object.assign(S,{friends:EAR,ant:[870,G],antFx:'cheer',line:['Aduh! Maafkan saya!','ele',1]});
-  if(s>=16)Object.assign(S,{friends:FLOOR,antFx:'',ele:[1150,G],ant:[860,G],line:['Maafkan saya, semut-semut.','ele']});
+  if(s>=16)Object.assign(S,{friends:FLOOR,antFx:'happy',ele:[1150,G],ant:[860,G],line:['Maafkan saya, semut-semut.','ele']});
   if(s>=17)Object.assign(S,{nestUp:1,antFx:'cheer',friendsFx:'cheer',line:['Yeay! Sarang kita sudah siap!']});
-  if(s>=18)Object.assign(S,{antFx:'',friendsFx:'',dove:PERCH,kancil:[760,G],line:['Sekarang kita semua berkawan!']});
+  if(s>=18)Object.assign(S,{antFx:'happy',friendsFx:'',dove:PERCH,kancil:[760,G],line:['Sekarang kita semua berkawan!']});
   if(s>=19)Object.assign(S,{antFx:'cheer',friendsFx:'cheer',kancilFx:'cheer',eleFx:'nod',doveFx:'flap',line:['Jangan pandang rendah orang lain!','kancil']});
   const actor=(id,p,c)=>{V(id,!!p);if(p)P(id,p[0],p[1]);F(id,p&&c||'')};
   P('sAnt',S.ant[0],S.ant[1]);face('sAnt',S.antL);F('sAnt',S.antFx);el('sAnt').classList.toggle('crying',!!S.cry);
@@ -623,14 +699,14 @@ function setScene(s){
   actor('sKancil',S.kancil,S.kancilFx);
   EAR.forEach((_,k)=>actor('f'+k,S.friends&&S.friends[k],S.friendsFx));
   nest(S.nestUp);el('splash').classList.remove('go');el('stage').classList.remove('quake');
-  say(...S.line);cur=s;
+  sky(SKY[s]||'day');say(...S.line);cur=s;
 }
 
 /* how the story moves from one state to the next */
 const PLAY={
   1(){say();V('fruits',1);restart(el('fruits'),'sprout');F('sAnt','walk');P('sAnt',236,G,650,'linear');
     at(650,()=>{F('sAnt','');el('carry').setAttribute('class','dropping')});
-    at(1250,()=>{F('sAnt','hop');sfx('hop');say('Rambutan! Sedapnya!')});
+    at(1250,()=>{F('sAnt','hop happy');sfx('hop');say('Rambutan! Sedapnya!')});
     at(1400,()=>cur=1)},
   2(){say('Saya mahu bawa pulang ke sarang!');cur=2},
   3(){say();F('sAnt','walk');P('sAnt',258,G,350,'linear');
@@ -652,36 +728,38 @@ const PLAY={
     at(1400,()=>{F('sAnt','');P('raft',560,226,1700,'ease-in-out');P('sAnt',560,222,1700,'ease-in-out');P('sDove',BRANCH[0],BRANCH[1],1500)});
     at(2950,()=>{F('sDove','');face('sDove',0)});
     at(3150,()=>{F('sAnt','hop');sfx('hop');P('sAnt',628,G,500)});
-    at(3700,()=>{F('sAnt','');say('Terima kasih, merpati!')});
+    at(3700,()=>{F('sAnt','happy');say('Terima kasih, merpati!')});
     at(3800,()=>cur=7)},
   8(){say();at(200,()=>V('raft',0));
     V('nock',1);P('sHunter',1340,G);V('sHunter',1);F('sHunter','walk');
     at(40,()=>P('sHunter',800,G,2000,'linear'));
-    at(2050,()=>{F('sHunter','');say('Hah! Ada burung merpati!','hunter')});
+    at(900,()=>sky('tense'));
+    at(2050,()=>{F('sHunter','');F('sAnt','scared');say('Hah! Ada burung merpati!','hunter')});
     at(2150,()=>cur=8)},
-  9(){say();F('sAnt','walk');P('sAnt',744,G,800,'linear');
-    at(820,()=>{F('sAnt','worry');F('sHunter','hop');sfx('no');say('Aduh! Sakitnya!','hunter',1);V('nock',0);P('arrow',766,162,0,'',8);V('arrow',1)});
+  9(){say();F('sAnt','walk angry');P('sAnt',744,G,800,'linear');
+    at(820,()=>{F('sAnt','hop angry');F('sHunter','hop');sfx('no');say('Aduh! Sakitnya!','hunter',1);V('nock',0);P('arrow',766,162,0,'',8);V('arrow',1)});
     at(860,()=>P('arrow',560,-70,750,'ease-out',45));
     at(1100,()=>{face('sDove',1);F('sDove','flap');P('sDove',-150,-50,1600,'ease-in')});
     at(1650,()=>V('arrow',0));
-    at(2000,()=>{say();F('sAnt','');F('sHunter','walk');P('sHunter',1340,G,1500,'ease-in')});
-    at(2600,()=>say('Merpati sudah selamat!'));
+    at(2000,()=>{say();F('sAnt','');sky('day');F('sHunter','walk');P('sHunter',1340,G,1500,'ease-in')});
+    at(2600,()=>{F('sAnt','happy');say('Merpati sudah selamat!')});
     at(3500,()=>{V('sHunter',0);V('sDove',0);cur=9})},
   10(){say();F('sAnt','walk');P('sAnt',850,G,1000,'linear');
     at(1000,()=>F('sAnt',''));
     P('sEle',1370,G);V('sEle',1);face('sEle',0);
     at(700,()=>{F('sEle','walk');P('sEle',1010,G,2100,'linear')});
+    at(2300,()=>sky('storm'));
     at(2850,()=>F('sEle','stomp'));
     at(3300,()=>{quake();sfx('thump');nest(false)});
     at(3600,()=>{F('sEle','');F('sAnt','worry');say('Sarang saya!','ant',1)});
     at(3700,()=>cur=10)},
-  11(){say();F('sAnt','sad');el('sAnt').classList.add('crying');
+  11(){say();sky('rain');F('sAnt','sad');el('sAnt').classList.add('crying');
     at(500,()=>say('Huhu... sarang saya musnah.'));
     at(600,()=>cur=11)},
   12(){say();face('sEle',1);F('sEle','walk');P('sEle',1370,G,2200,'linear');
     at(2250,()=>{V('sEle',0);F('sEle','');face('sEle',0);say('Siapa boleh tolong saya?')});
     at(2350,()=>cur=12)},
-  13(){say();el('sAnt').classList.remove('crying');F('sAnt','');
+  13(){say();sky('tense');el('sAnt').classList.remove('crying');F('sAnt','');
     P('sKancil',640,G);V('sKancil',1);F('sKancil','walk');
     at(40,()=>P('sKancil',730,G,900,'linear'));
     at(350,()=>{face('sAnt',1);F('sAnt','walk');P('sAnt',820,G,800,'linear')});
@@ -691,7 +769,7 @@ const PLAY={
     at(1500,()=>cur=13)},
   14(){say();face('sAnt',0);P('sEle',1370,G);V('sEle',1);face('sEle',0);
     at(40,()=>{F('sEle','walk');P('sEle',1040,G,2000,'linear')});
-    at(2100,()=>{F('sEle','');say('Saya paling besar dan kuat!','ele')});
+    at(2100,()=>{F('sEle','');F('sAnt','angry');say('Saya paling besar dan kuat!','ele')});
     at(2200,()=>cur=14)},
   15(){say();
     EAR.forEach((p,k)=>{const id='f'+k,d=k*200;P(id,640,G);V(id,1);F(id,'walk');
@@ -700,22 +778,22 @@ const PLAY={
       at(1800+d,()=>F(id,''))});
     at(300,()=>{F('sAnt','walk');P('sAnt',870,G,700,'linear')});
     at(1000,()=>F('sAnt','cheer'));
-    at(2300,()=>{F('sEle','ouch');sfx('no')});
+    at(2300,()=>{F('sEle','ouch');sfx('no');sky('day')});
     at(2500,()=>say('Aduh! Maafkan saya!','ele',1));
     at(2700,()=>cur=15)},
   16(){say();F('sEle','');F('sAnt','');
     FLOOR.forEach((p,k)=>at(k*120,()=>{F('f'+k,'hop');P('f'+k,p[0],p[1],550)}));
     at(1100,()=>{FLOOR.forEach((_,k)=>F('f'+k,''));F('sEle','walk');P('sEle',1150,G,1000,'ease-in-out')});
     at(1200,()=>{F('sAnt','walk');P('sAnt',860,G,600,'linear')});
-    at(1800,()=>F('sAnt',''));
+    at(1800,()=>F('sAnt','happy'));
     at(2150,()=>{F('sEle','');say('Maafkan saya, semut-semut.','ele')});
     at(2250,()=>cur=16)},
   17(){say();F('sEle','nod');
-    at(500,()=>{nest(true,true);sfx('ok')});
+    at(500,()=>{nest(true,true);sfx('ok');sky('rainbow')});
     at(900,()=>{F('sAnt','cheer');FLOOR.forEach((_,k)=>at(k*90,()=>F('f'+k,'cheer')))});
     at(1300,()=>say('Yeay! Sarang kita sudah siap!'));
     at(1400,()=>cur=17)},
-  18(){say();F('sAnt','');FLOOR.forEach((_,k)=>F('f'+k,''));F('sEle','');
+  18(){say();F('sAnt','happy');sky('sunset');FLOOR.forEach((_,k)=>F('f'+k,''));F('sEle','');
     face('sDove',0);P('sDove',-150,-40);V('sDove',1);F('sDove','flap');
     at(40,()=>P('sDove',PERCH[0],PERCH[1],2300,'cubic-bezier(.25,.1,.3,1)'));
     at(300,()=>{F('sKancil','walk');P('sKancil',760,G,700,'linear')});
